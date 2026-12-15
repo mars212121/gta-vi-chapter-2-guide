@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vice">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GTA VI Ch.2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0e17" id="meta-theme-color" />
+  <title>GTA VI — Chapter 2 Companion (100% Guide)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e17'/%3E%3Ccircle cx='32' cy='30' r='18' fill='%23ff4d94'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='26' fill='%23ffffff'%3EVI%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root,
+    html[data-theme="vice"] {
+      --bg: #0b0e17;
+      --surface: #121726;
+      --surface-2: #192136;
+      --border: #26324d;
+      --border-soft: #1e273d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #ff4d94;
+      --primary-fg: #ffffff;
+      --accent: #00d4ff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f43f5e;
+      --rose: #f472b6;
+      color-scheme: dark;
+    }
+
+    html[data-theme="slate"] {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2d3545;
+      --border-soft: #252c3a;
+      --text: #f1f5f9;
+      --muted: #9ca3af;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --rose: #f472b6;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #db2777;
+      --primary-fg: #ffffff;
+      --accent: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --rose: #be185d;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, label {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hidden { display: none !important; }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Sticky Portrait / Mobile Top Header */
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-compact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted) 35%, transparent);
+      border-radius: 999px;
+    }
+
+    /* Desktop / Tablet Landscape Left Sidebar Rail */
+    .sidebar-rail {
+      display: none;
+    }
+
+    .main-pane {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .mobile-topbar {
+        display: none;
+      }
+      .sidebar-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 276px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background-color: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 18px 14px;
+      }
+      .main-pane {
+        padding: 20px 24px 56px;
+        gap: 16px;
+      }
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .subcard {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 12px;
+    }
+
+    /* Buttons & Tap Targets (>=44px friendly) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { filter: brightness(1.06); border-color: var(--primary); }
+
+    .btn-accent {
+      background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+
+    .btn-danger {
+      background-color: color-mix(in srgb, var(--error) 12%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    .btn-danger-solid {
+      background-color: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill:hover {
+      background-color: var(--surface-2);
+      color: var(--text);
+    }
+    .nav-pill.active {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .sidebar-rail .nav-pill {
+      width: 100%;
+      text-align: left;
+    }
+
+    /* Segmented Theme Switcher */
+    .theme-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .theme-seg button {
+      min-height: 36px;
+      border: 0;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .theme-seg button.active {
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--muted) 22%, transparent);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    /* Companion Next-Up & Cutoff Strip */
+    .companion-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .companion-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .companion-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    /* Checkable Rows & Checkboxes */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+    .check-row:hover {
+      border-color: var(--border);
+    }
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 1px 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Spoiler Mask */
+    .spoiler-mask {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+      padding: 0 5px;
+      border-radius: 4px;
+      background-color: color-mix(in srgb, var(--text) 14%, transparent);
+      transition: filter 0.16s ease, background-color 0.16s ease;
+    }
+    .spoiler-mask.revealed,
+    body:not(.spoiler-safe) .spoiler-mask {
+      filter: none;
+      user-select: auto;
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+    }
+
+    /* Grids & Tables */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13px;
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Search & Filter Strip */
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .search-input::placeholder { color: var(--muted); }
+
+    .filter-pill {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Quick Codes & Controls Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(440px, 100vw);
+      height: 100%;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .code-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .code-digits {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    /* Inline Alerts */
+    .callout {
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    /* Print Support */
+    @media print {
+      .no-print, .sidebar-rail, .mobile-topbar, .drawer-backdrop { display: none !important; }
+      .main-pane { max-width: 100%; padding: 0; }
+      .collapsible-body { display: block !important; }
+      .card, .subcard { break-inside: avoid; }
+      .spoiler-mask { filter: none !important; }
+    }
+  </style>
+</head>
+<body class="spoiler-safe">
+  <div class="app-shell">
+    <!-- Tablet Portrait / Mobile Sticky Top Header -->
+    <header class="mobile-topbar no-print">
+      <div class="topbar-row">
+        <div class="brand-compact">
+          <svg viewBox="0 0 64 64" class="brand-icon" aria-hidden="true">
+            <defs>
+              <linearGradient id="bBg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b0e17" />
+                <stop offset="100%" stop-color="#3a1237" />
+              </linearGradient>
+              <linearGradient id="bSun1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff4d94" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="url(#bBg1)" />
+            <circle cx="32" cy="31" r="20" fill="url(#bSun1)" opacity="0.92" />
+            <rect x="13" y="34" width="38" height="3" rx="1.5" fill="#121726" opacity="0.9" />
+            <rect x="16" y="40" width="32" height="3" rx="1.5" fill="#121726" opacity="0.92" />
+            <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="28" fill="#ffffff">VI</text>
+          </svg>
+          <div style="min-width:0;">
+            <div class="brand-title">GTA VI — Ch. 2 Companion</div>
+            <div class="brand-sub tabular-nums" id="mobile-progress-sub">0 / 129 (0%)</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="mobile-codes-btn" class="btn btn-accent btn-sm">Codes</button>
+          <button type="button" id="mobile-settings-btn" class="btn btn-sm">Tools</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="mobile-progress-bar" class="progress-fill" style="width:0%;"></div>
+      </div>
+
+      <div id="mobile-tools-drawer" class="hidden" style="padding: 8px 0 4px; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn btn-sm js-spoiler-btn"></button>
+          <div class="theme-seg js-theme-seg" role="group" aria-label="Theme"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="btn btn-sm js-export-btn">Export JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Import JSON
+            <input type="file" accept="application/json,.json" class="hidden js-import-input" />
+          </label>
+          <button type="button" class="btn btn-sm js-print-btn">Print / PDF</button>
+          <button type="button" class="btn btn-danger btn-sm js-reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <nav aria-label="Sections" class="tab-strip js-nav-strip"></nav>
+    </header>
+
+    <!-- Tablet Landscape / Desktop Sidebar Navigation Rail -->
+    <aside class="sidebar-rail no-print" aria-label="Companion Navigation">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 64 64" class="brand-icon" style="width:42px; height:42px;" aria-hidden="true">
+          <defs>
+            <linearGradient id="bBg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b0e17" />
+              <stop offset="100%" stop-color="#3a1237" />
+            </linearGradient>
+            <linearGradient id="bSun2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff4d94" />
+              <stop offset="100%" stop-color="#fbbf24" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="url(#bBg2)" />
+          <circle cx="32" cy="31" r="20" fill="url(#bSun2)" opacity="0.92" />
+          <rect x="13" y="34" width="38" height="3" rx="1.5" fill="#121726" opacity="0.9" />
+          <rect x="16" y="40" width="32" height="3" rx="1.5" fill="#121726" opacity="0.92" />
+          <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="28" fill="#ffffff">VI</text>
+        </svg>
+        <div>
+          <div style="font-size:15px; font-weight:800; line-height:1.2;">GTA VI • Ch. 2</div>
+          <div style="font-size:12px; color:var(--muted);">Paradise Lost</div>
+        </div>
+      </div>
+
+      <div class="subcard" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+          <span style="font-weight:700;">100% Ch. 2 Progress</span>
+          <span id="rail-progress-text" class="mono tabular-nums" style="font-weight:700; color:var(--accent);">0/129</span>
+        </div>
+        <div class="progress-track">
+          <div id="rail-progress-bar" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span id="rail-missions-mini">Missions: 0/19</span>
+          <span id="rail-cutoffs-mini">Cutoffs: 0/20</span>
+        </div>
+      </div>
+
+      <button type="button" id="rail-codes-btn" class="btn btn-accent" style="width:100%;">
+        Quick Codes &amp; Controls
+      </button>
+
+      <nav class="js-nav-rail" style="display:flex; flex-direction:column; gap:4px; flex:1;"></nav>
+
+      <div style="border-top:1px solid var(--border-soft); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted);">Theme</div>
+        <div class="theme-seg js-theme-seg" role="group" aria-label="Theme"></div>
+
+        <button type="button" class="btn btn-sm js-spoiler-btn" style="width:100%;"></button>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button type="button" class="btn btn-sm js-export-btn">Export</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Import
+            <input type="file" accept="application/json,.json" class="hidden js-import-input" />
+          </label>
+          <button type="button" class="btn btn-sm js-print-btn">Print/PDF</button>
+          <button type="button" class="btn btn-danger btn-sm js-reset-btn">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-pane">
+      <div id="status-banner" class="hidden"></div>
+
+      <!-- Always-Live Tablet Companion Strip: Next Up + Cutoff Radar -->
+      <section id="companion-strip" class="companion-grid no-print" aria-label="Live Play Tracker"></section>
+
+      <!-- Active View -->
+      <div id="main-content" style="display:flex; flex-direction:column; gap:14px;">
+        <noscript>
+          <div class="card" style="border-left: 4px solid var(--warning); display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <h2 style="margin:0; font-size:18px; font-weight:800; color:var(--warning);">Interactive Features Paused (JavaScript Disabled)</h2>
+              <p style="margin:6px 0 0; font-size:14px; color:var(--muted);">
+                If you opened this file inside Apple&rsquo;s <strong>Files Quick Look</strong> on iPad/iPhone, iPadOS disables JavaScript on local <span class="mono">.html</span> previews. Open the live web URL in Safari or Chrome (or use <em>HTML Viewer Q</em> / <em>Documents by Readdle</em> locally) to unlock all 7 interactive tabs, search, Spoiler-Safe mode, and live checklists.
+              </p>
+            </div>
+
+            <div class="grid-2">
+              <div class="subcard" style="display:flex; flex-direction:column; gap:6px;">
+                <strong style="font-size:14px; color:var(--accent);">Chapter 2 Codes Quick Card</strong>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">2008</span> &mdash; Delights Cabaret Back Office Safe (<em>Afternoon Delight</em>)</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">6823</span> &mdash; Brooks Boatworks Gang Safe (wall map unlocks 6823, 6969, 0300)</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">6969</span> &mdash; La Cascara Motel Back-Room Safe</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">0300</span> &mdash; Kingpin Bowling Office Safe (<em>Hit Kingpin Bowling</em> / <em>Let&rsquo;s Go Bowling</em>)</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">2727</span> &mdash; Grayson Shed Keypad (<em>Moses: Declasse &rsquo;74 Vamos</em>)</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">5710</span> &mdash; Port Gellhorn Trailer Safe (<em>Safe code circled on workbench</em>)</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">1982</span> &mdash; Final Chapter MC Hideout Safe (matches club banner)</div>
+              </div>
+
+              <div class="subcard" style="display:flex; flex-direction:column; gap:6px;">
+                <strong style="font-size:14px; color:var(--error);">4 Critical Chapter 2 Cutoff Warnings</strong>
+                <div style="font-size:13px;"><strong>1. Vicki&rsquo;s Dance &amp; Free Registration:</strong> Visit <strong>Delights Cabaret (3 PM&ndash;6 PM same day)</strong> right after <em>Girls&rsquo; Trip</em> without sleeping! Also steal a high-value no-tracker car (<em>Charred Toros</em> / <em>Devil&rsquo;s Rope Gauntlet</em>) BEFORE starting <em>Moses</em>.</div>
+                <div style="font-size:13px;"><strong>2. Kyle Farm Bug Backup:</strong> Keep a manual save in <strong>Slot 8</strong> before <em>Check Out McKittrick Farm</em> &mdash; if Kyle dies or the plane crashes, his follow-up quests can stall (stealing the plane at his farm is the workaround).</div>
+                <div style="font-size:13px;"><strong>3. Before <em>Checking Out</em> (Point of No Return):</strong> Save <strong>Slot 10</strong> after <em>Afternoon Delight</em>, hold <strong>$15,000 in BuckMe</strong>, grab all <strong>5 Starlet Motel cards &amp; books</strong>, pay Linda (<strong>$900+</strong>) for <strong>Lucia&rsquo;s Necklace</strong>, complete <strong>Pick Up a Gun</strong>, <strong>New Look</strong>, <strong>How Do I Look?</strong>, &amp; help <strong>Wyman</strong> in the lot.</div>
+                <div style="font-size:13px;"><strong>4. During <em>Checking Out</em>:</strong> Grab the free <strong>Moreland 850 Shotgun</strong> off the Room 6 bed as Jason before stepping outside to fight!</div>
+              </div>
+            </div>
+          </div>
+        </noscript>
+      </div>
+    </main>
+  </div>
+
+  <!-- One-Tap Quick Codes & Controls Slide-Over Drawer -->
+  <div id="codes-drawer" class="drawer-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border-soft); padding-bottom:12px;">
+        <div>
+          <h2 id="drawer-title" style="margin:0; font-size:17px; font-weight:800;">Quick Codes &amp; Controls</h2>
+          <div style="font-size:12px; color:var(--muted);">Instant Port Gellhorn &amp; Kelly County tablet reference</div>
+        </div>
+        <button type="button" id="close-drawer-btn" class="btn btn-sm">Close</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Safe, Keypad &amp; Shed Codes</div>
+        <div id="drawer-codes-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Essential Chapter 2 Controls</div>
+        <div class="subcard" style="font-size:13px; display:flex; flex-direction:column; gap:8px;">
+          <div><strong>Partner Commands &amp; Switch (Post-Coffee Break):</strong> <span style="color:var(--muted);">Hold <span class="mono">D-Pad Right</span> &rarr; <span class="mono">R1 / RB</span> to swap Jason/Lucia or <span class="mono">Triangle / Y</span> to Meet Up</span></div>
+          <div><strong>WAiNK Vehicle &amp; Tracker Scan:</strong> <span style="color:var(--muted);">Hold <span class="mono">D-Pad Up</span> &rarr; aim &rarr; press <span class="mono">R1 / RB</span> (check <span class="mono">Tracker: None</span> for Moses)</span></div>
+          <div><strong>Study Animals (Binoculars / Hunting):</strong> <span style="color:var(--muted);">Select via <span class="mono">L1 / LB</span> &rarr; zoom <span class="mono">D-Pad Up</span> &rarr; hold <span class="mono">R1 / RB</span></span></div>
+          <div><strong>Robbery Safe Code Focus:</strong> <span style="color:var(--muted);">Press <span class="mono">L3 + R3</span> inside pawn shops/stores to spot staff who know the safe code</span></div>
+          <div><strong>Checking Out Jump Prompt:</strong> <span style="color:var(--muted);">Pull motorcycle alongside Jason&rsquo;s car &rarr; hold <span class="mono">Square / X</span> to leap inside</span></div>
+        </div>
+      </div>
+
+      <div id="drawer-cutoff-summary" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const STORAGE_KEY = "gtavi_ch2_tablet_companion_v1";
+
+    const THEME_META = {
+      vice: "#0b0e17",
+      slate: "#0f1115",
+      light: "#f8fafc"
+    };
+
+    const TABS = [
+      { id: "overview", label: "Overview & Roadmap" },
+      { id: "walkthrough", label: "Main Walkthrough (19)" },
+      { id: "missables", label: "Missables & Cutoffs" },
+      { id: "sidequests", label: "Side Quests & Strangers" },
+      { id: "arsenal", label: "Weapons, Cars & Codes" },
+      { id: "systems", label: "Systems, Choices & Economy" },
+      { id: "completion100", label: "100% Roadmap & Trophies" }
+    ];
+
+    const CHAPTER_STATS = [
+      { label: "Story & Prep Sequence", value: "19", sub: "11 core missions + 8 motel/prep errands (~5–8 hrs story; 15–25 hrs full sweep)" },
+      { label: "Cutoff & Risk Gates", value: "4", sub: "Vicki/Moses, Kyle Bug Backup, Pre-Checking Out PONR & Bed Shotgun" },
+      { label: "Missable Trophies", value: "0*", sub: "*Keep Slot 8 backup before Check Out McKittrick Farm due to plane-crash stall bug" },
+      { label: "BuckMe Moving Fund", value: "$15,000", sub: "Required in BuckMe for Prepare for Vice City (Afternoon Delight covers $10k)" }
+    ];
+
+    const MISSION_COUNT_NOTE = "Why Chapter 2 mission counts vary across guides: G2A and Games.gg list 11 core missions (What's in the Bag? through Checking Out). VGC lists 13 by adding Billy's first two Thrillbillies jobs. IGN lists 18 including motel errands, while PowerPyx & Vice list 27 by placing optional errands, Kyle's quests, Hit Avery Pawn, Hit Kingpin Bowling, Impounded Vehicle, Veteran Hunted, and Prepare for Vice City inline. This guide sequences all 19 mandatory/motel progression beats cleanly and puts repeatable side strands in Side Quests.";
+
+    const MAP_ICONS = [
+      { type: "Pink icon, black letters", meaning: "Main Story Mission (required to reach Checking Out / Move to Vice City)" },
+      { type: "Black icon, pink letters", meaning: "Optional Side Mission & Strangers / Freaks (Alvan, Kyle, Billy, Bret, Moses)" },
+      { type: "Purple icon", meaning: "Side Tasks, Robbery Opportunities, Target Decks & Exploration Collectibles" },
+      { type: "Starlet Motel Icons", meaning: "Bedroom/Bathroom door triggers Checking Out finale ONLY after Prepare for Vice City ($15k)" },
+      { type: "Story Book button (Map)", meaning: "Opens pending Story & Optional mission dropdown — inspect Aftermath/Prepare prompts here" }
+    ];
+
+    const SAVE_STRATEGY = [
+      { slot: "Slot 6", when: "Start of Ch. 2 (after What's in the Bag?)", why: "Clean Starlet Motel baseline while Jason recovers and Port Gellhorn opens." },
+      { slot: "Slot 7", when: "After Girls' Trip / BEFORE Moses", why: "Protects Vicki's 3–6 PM same-day Delights dance window AND your free first registration." },
+      { slot: "Slot 8", when: "BEFORE Check Out McKittrick Farm", why: "Protects Strangers & Freaks trophy from Kyle's documented plane-crash stall bug." },
+      { slot: "Slot 9", when: "BEFORE Afternoon Delight", why: "Lets you replay Mario's Dance vs Don't Dance paths inside Delights Cabaret." },
+      { slot: "Slot 10", when: "After Afternoon Delight (NEVER OVERWRITE)", why: "Last chance before Move to Vice City closes Starlet Motel & Ch. 2 hard missables." }
+    ];
+
+    const PONR_LEDGER = {
+      keep: [
+        { item: "Cash on Hand & Full BuckMe Balance", note: "Unlike Chapter 1, NOTHING wipes your wallet or BuckMe Checking/Savings when moving to Vice City." },
+        { item: "Owned Weapons, Ammo & Attachments", note: "Everything owned stays unlocked in Gun Lockers and trunks (note: Jason & Lucia have separate ammo/mods per gun)." },
+        { item: "Registered Personal Vehicles & Garages", note: "Your Port Gellhorn garage and Moses-registered vehicles persist (both registered cars start Ch. 3 in the impound — recover via Get Your Wheels or Scooter Bros)." },
+        { item: "Jason & Lucia Relationship Level", note: "Aim for Hot Together (4/4) via shared motel life, Behind on Payments, Breakfast Run, and escaping together." },
+        { item: "Port Gellhorn & Kelly County Open World", note: "Free roam across Port Gellhorn reopens in Ch. 3! Unfinished robberies (Kingpin Bowling), Billy (Mall Rats), Bret's Target Decks, and Moses' Sultan all continue." }
+      ],
+      lose: [
+        { item: "Starlet Motel Interior, Bed, Wardrobe & Lounge", note: "Starlet Motel closes as a safehouse permanently when Checking Out concludes." },
+        { item: "5 Hard-Missable Chapter 2 Errands", note: "How Do I Look? (Bargain World), New Look (Pearl House), Pick Up a Gun (Gellhorn Outfitters), Behind on Payments (Lucia's Necklace), and Wyman's Dominator parking lot tune-up (+3% Focus & $50)." },
+        { item: "Vicki's Same-Day Cabaret Dance", note: "Must visit Delights Cabaret between 3:00 PM and 6:00 PM on the exact day of Girls' Trip without sleeping or advancing the story." },
+        { item: "Free First Registration Savings (if wasted early)", note: "Only your first car at Moses is free — registering a Montagne XL wastes up to $29,900 in saved Standout registration fees." },
+        { item: "5 Convenient Starlet Motel Collectible Spawns", note: "2 Books (Help Me Help You Help Me, Children of Wizard Wang) + 3 Cards (Victor Maravilla on kitchen fridge, Bryson Powers laundry, Vicki office toilet). Alternate Leonida spawns exist, but Victor Maravilla's kitchen spawn closes for good." }
+      ]
+    };
+
+    const MISSIONS = [
+      {
+        id: "m01", num: "01", phase: "Phase I: Starlet Motel & First Leads",
+        title: "What's in the Bag?", mapName: "Auto-Start (Port Gellhorn)",
+        character: "Lucia", badges: ["Mandatory"],
+        synopsis: "Pick up seamlessly inside Room 6 of the Starlet Motel as Lucia unpacks the mystery Tourist Center duffle bag while injured Jason rests.",
+        objectives: [
+          "Open the duffle bag looted during Chapter 1's closing hospital escape and pull out the antique naked statue.",
+          "Rotate the statue so its back faces you, then tilt upward to examine the underside base engraving: \"From my collection, she reminded me of someone.\"",
+          "Select and examine the unlabeled encrypted hard drive (stored alongside the statue under the Room 6 bathtub until Chapter 3)."
+        ],
+        rewards: "Establishes Starlet Motel Room 6 safehouse; unlocks Take Care of Jason, Overnight Charges & Just Moved In",
+        tips: "While walking around the Starlet Motel right now, sweep all 5 motel collectibles (reception desk book, office bathroom Vicki card, cafeteria book, kitchen fridge Victor Maravilla card, laundry Bryson Powers card)!"
+      },
+      {
+        id: "m02", num: "02", phase: "Phase I: Starlet Motel & First Leads",
+        title: "Take Care of Jason", mapName: "Play Nurse (Starlet Motel)",
+        character: "Lucia", badges: ["Relationship +"],
+        synopsis: "Help recovering Jason settle into Room 6 after Vice City Hospital and check his medical needs.",
+        objectives: [
+          "Approach Jason resting in Room 6 and follow the caretaker interaction prompts.",
+          "Inspect his wounds and confirm what supplies he needs (leading into Just Moved In across the street)."
+        ],
+        rewards: "Minor Relationship progression & unlocks Just Moved In store run",
+        tips: "Create Manual Save Slot 6 right after the intro motel scenes clear."
+      },
+      {
+        id: "m03", num: "03", phase: "Phase I: Starlet Motel & First Leads",
+        title: "Overnight Charges", mapName: "See Linda, The Manager",
+        character: "Lucia", badges: ["Mandatory", "Cutoff"],
+        synopsis: "Settle up at Starlet Motel reception with Linda — who holds Lucia's necklace as collateral if you bought it in Chapter 1.",
+        objectives: [
+          "Walk out of Room 6 to Starlet Motel reception and speak with manager Linda.",
+          "Resolve the initial check-in conversation; if Jason bought the $475 necklace before Coming Home in Chapter 1, Linda holds it as rent collateral, adding Behind on Payments to your list."
+        ],
+        rewards: "Unlocks motel room continuity & Behind on Payments necklace recovery task",
+        tips: "Do not let Linda keep the necklace past Chapter 2! Pay the $900+ bill as Lucia in Behind on Payments well before Checking Out."
+      },
+      {
+        id: "m04", num: "04", phase: "Phase I: Starlet Motel & First Leads",
+        title: "Just Moved In", mapName: "Starlet Motel -> Alpha Store",
+        character: "Lucia", badges: ["Relationship +"],
+        synopsis: "Cross the highway to the Alpha Convenience Store to grab eight recovery and disguise supplies for Room 6.",
+        objectives: [
+          "Walk or drive across the street from the Starlet Motel to the gas station Alpha Convenience Store.",
+          "Collect all 8 marked items off the shelves (paid automatically on pickup — no checkout stop required): Soda, Protein Bars, Fruit, Soup, Gauze, Bandanas, Hair Clippers, and Makeup Bag.",
+          "Return to Jason in Starlet Motel Room 6."
+        ],
+        rewards: "Relationship Increase & unlocks Girls' Trip",
+        tips: "While wandering the motel parking lot early, watch for Wyman tuning his car — approach him as Lucia (choose 'Car Trouble?') and rev on cue for +3% Focus and $50!"
+      },
+      {
+        id: "m05", num: "05", phase: "Phase I: Starlet Motel & First Leads",
+        title: "Girls' Trip", mapName: "Find Painkillers (Meet Vicki)",
+        character: "Lucia", badges: ["Choice", "Cutoff Window", "Relationship +"],
+        synopsis: "Meet dancer Vicki at the motel bar, track down local fixer Dunk Porter, and talk down Kolt & Associates toughs at the car wash.",
+        objectives: [
+          "Meet Vicki, head to Port Gellhorn to track down Dunk Porter for strong painkillers, and find Kolt & Associates cornering him at the car wash.",
+          "CHOICE (Twice): Pick DEFUSE instead of PROVOKE both times to end the confrontation peacefully and earn Professional Criminal Profile points for Lucia (Provoking starts an unnecessary fistfight).",
+          "Finish talking with Vicki and Dunk — Vicki mentions her stage shift at Delights Cabaret later today."
+        ],
+        rewards: "Unlocks Moses, Painkiller Supplier, Pick Up a Gun, New Look, How Do I Look? & Vicki's optional afternoon dance",
+        tips: "STOP RIGHT AFTER GIRLS' TRIP: Visit Delights Cabaret between 3:00 PM and 6:00 PM on the SAME in-game day (do not sleep!) to watch Vicki's missable performance, AND steal a top no-tracker Standout car BEFORE touching Moses!"
+      },
+      {
+        id: "m06", num: "06", phase: "Phase II: Wheels, Errands & Ambulance",
+        title: "Pick Up a Gun", mapName: "Gellhorn Outfitters (Optional)",
+        character: "Lucia", badges: ["Hard Missable"],
+        synopsis: "Arm Lucia properly at Gellhorn Outfitters — either buying a new firearm or pulling an owned gun out of your Weapon Locker.",
+        objectives: [
+          "After Girls' Trip, travel to Gellhorn Outfitters in Port Gellhorn as Lucia.",
+          "Interact with the shop or the green Weapon Locker inside to either purchase a gun or claim one of Jason/Lucia's shared owned weapons.",
+          "Complete before triggering Checking Out / Move to Vice City."
+        ],
+        rewards: "Completes Lucia's optional errand (+1 Optional Task toward 100%) and arms Lucia",
+        tips: "Wait on buying expensive shop guns (like the $2,420 Darknite Drifter shotgun) if your savings are tight — you can retrieve an already-owned gun for $0 right here!"
+      },
+      {
+        id: "m07", num: "07", phase: "Phase II: Wheels, Errands & Ambulance",
+        title: "Moses", mapName: "Take a Vehicle to Moses",
+        character: "Lucia", badges: ["Free Registration", "App Unlock"],
+        synopsis: "Turn Watkins Auto Parts into your Port Gellhorn chop-and-registration hub — and make your once-per-save FREE first car registration count!",
+        objectives: [
+          "PRE-MISSION PREP (CRITICAL): Before entering Watkins Auto Parts, use WAiNK (D-Pad Up + R1/RB) to scan & steal a high-value NO-TRACKER Standout car — top picks: Pegassi Charred Toros ($8,950 fee saved, 6 slots, DO NOT repaint!), Bravado Devil's Rope Gauntlet ($8,500 saved, nitrous), Canis Black Moth Kamacho ($6,700 saved), or test Progen Purple Drank / Royal Ruby Emerus ($29,900 saved).",
+          "Make sure the car is NOT stolen from right next to Moses' block and you have 0 Wanted Level, then drive it into Watkins Auto Parts to start the mission.",
+          "Have Moses respray it first, then choose Register (shows FREE on first vehicle!). If you arrive on foot or in a tracked car, Moses forces you to break into a basic Vapid Montagne XL — costing you thousands later!"
+        ],
+        rewards: "1 FREE Personal Vehicle Registration + Free Respray, unlocks Scooter Bros Delivery App, unlocks Daily Driver",
+        tips: "Never repaint the Pegassi Charred Toros or Canis Black Moth Kamacho after registering if you want to keep their unique finishes (re-spraying erases unique liveries permanently)."
+      },
+      {
+        id: "m08", num: "08", phase: "Phase II: Wheels, Errands & Ambulance",
+        title: "New Look", mapName: "Pearl House Hair Salon (Optional)",
+        character: "Lucia", badges: ["Hard Missable"],
+        synopsis: "Alter Lucia's appearance at Pearl House Hair Salon in south Port Gellhorn before leaving town.",
+        objectives: [
+          "Visit Pearl House Hair Salon in southern Port Gellhorn as Lucia after Girls' Trip.",
+          "Purchase any hairstyle, hair color change, or makeup update to complete the optional errand before Checking Out."
+        ],
+        rewards: "Optional Task progress toward 100% + fresh disguise heat reduction",
+        tips: "Works independently of How Do I Look? — either order clears both tasks."
+      },
+      {
+        id: "m09", num: "09", phase: "Phase II: Wheels, Errands & Ambulance",
+        title: "How Do I Look?", mapName: "Bargain World (Optional)",
+        character: "Lucia", badges: ["Hard Missable"],
+        synopsis: "Pick out new Port Gellhorn attire at Bargain World thrift store before Checking Out permanently ends Lucia's Chapter 2 errands.",
+        objectives: [
+          "Head to Bargain World in Port Gellhorn as Lucia after Girls' Trip.",
+          "Purchase BOTH a new top and new bottoms so the errand registers complete."
+        ],
+        rewards: "Optional Task progress + spare wardrobe options",
+        tips: "You do NOT need to complete New Look first despite some older guides claiming otherwise."
+      },
+      {
+        id: "m10", num: "10", phase: "Phase II: Wheels, Errands & Ambulance",
+        title: "Painkiller Supplier", mapName: "Dunk Will Be in Touch (No Marker)",
+        character: "Lucia", badges: ["Mandatory"],
+        synopsis: "A background timer quest between Girls' Trip and Slam Dunk — don't get stuck waiting passively.",
+        objectives: [
+          "After Girls' Trip, Painkiller Supplier enters your pending Mission Story Book without a map pin.",
+          "Knock out Moses, Pick Up a Gun, New Look, How Do I Look?, and Ambulance Chaser while in-game time passes.",
+          "PROGRESSION FIX: Once 'Dunk Will Be in Touch' updates — or if Find Painkillers stalls — open your Phone Contacts and CALL DUNK directly to trigger Slam Dunk at his trailer!"
+        ],
+        rewards: "Advances story directly into Slam Dunk",
+        tips: "Many players get stuck waiting for Dunk to text back — phoning Dunk yourself after Girls' Trip, Moses & Ambulance Chaser reliably sparks the call."
+      },
+      {
+        id: "m11", num: "11", phase: "Phase II: Wheels, Errands & Ambulance",
+        title: "Ambulance Chaser", mapName: "Move the Ambulance",
+        character: "Lucia", badges: ["Combat"],
+        synopsis: "Track down looters stealing the stashed Declasse Ambulance from the Frogswater barn and reclaim it on a quad bike.",
+        objectives: [
+          "Drive east from Starlet Motel to the Frogswater farmland barn where Lucia hid the ambulance after Discharge Time.",
+          "Enter via the ground-floor double doors or rear stairs; looters scatter and hijack the ambulance.",
+          "Hop onto the red Nagasaki Street Blazer quad left at the barn (hold L1/LB -> Items to wear a Helmet for crash defense!).",
+          "Pursue the ambulance south across farm tracks and citrus groves into Emerald Springs woods, neutralize/stop the hijackers, and re-stash the vehicle safely."
+        ],
+        rewards: "Advances Chapter 2 progression toward Slam Dunk & Breakfast Run",
+        tips: "Scan the Nagasaki Street Blazer quad with WAiNK (D-Pad Up + R1/RB) before chasing if you still need it toward 200 Base Model Vehicles."
+      },
+      {
+        id: "m12", num: "12", phase: "Phase III: Dunk's Fence, Free Garage & Switching",
+        title: "Behind on Payments", mapName: "Starlet Motel Reception",
+        character: "Lucia", badges: ["Hard Missable", "Relationship +"],
+        synopsis: "Clear Lucia's overdue motel bill with Linda to rescue Jason's sentimental Chapter 1 necklace from collateral.",
+        objectives: [
+          "Ensure you have at least $900 (plus extra if you waited multiple in-game days and racked up late fees) — withdraw pocket cash or ensure BuckMe covers it.",
+          "Walk up to Linda at Starlet Motel reception as Lucia and settle the outstanding balance.",
+          "If Jason bought the $475 necklace in Chapter 1 and Linda seized it during Overnight Charges, Linda hands Lucia's Necklace straight back."
+        ],
+        rewards: "Restores Lucia's Necklace (Tomas Necklace) + Relationship boost + clears Hard Missable",
+        tips: "Also inspect the ATM alcove behind Starlet Motel reception in later free roam — rumor notes Linda stashes extra motel rent cash behind that door post-Chapter 2!"
+      },
+      {
+        id: "m13", num: "13", phase: "Phase III: Dunk's Fence, Free Garage & Switching",
+        title: "Slam Dunk", mapName: "Find Painkillers (Dunk's Trailer)",
+        character: "Lucia", badges: ["Fence Unlock"],
+        synopsis: "Shakedown crooked pill doctor Dr. Bill with Dunk, survive a Kolt & Associates dockside ambush, and fight through a darkened warehouse.",
+        objectives: [
+          "Drive to Dunk's central Port Gellhorn trailer after phoning Dunk, then intimidate retired physician Dr. Bill into riding along.",
+          "Follow Bill's directions to the Kolt dock compound (turn LEFT before the bridge, then drive UNDER it) and pull slowly toward the office.",
+          "When Kolt guards spot Dunk's gun, reverse out immediately, escape the pursuing cars, and collect knocked-out Dr. Bill into your car TRUNK.",
+          "Drive to Dunk's exchange point and let Dr. Bill out — [[spoiler:the Kolts execute him on the spot]] and trap you in a dark warehouse gunfight.",
+          "Clear all shooters from cover (aim carefully in the low light), search the building to reunite with Dunk clutching sealed prescription boxes, and drive Dunk home to his trailer."
+        ],
+        rewards: "Strong Painkillers for Jason, Unlocks Dunk's Trailer Fence (active rest of the game!), and a lead on the Kolts' Kingpin Bowling alley",
+        tips: "Dunk pays Low on Narcotics & Jewelry and Very Low on Marked Bills — fence extra drugs from Port Gellhorn here if you need the $15,000 moving fund, OR hold Jewelry/Marked Bills for Vice City fences (Ch. 3)!"
+      },
+      {
+        id: "m14", num: "14", phase: "Phase III: Dunk's Fence, Free Garage & Switching",
+        title: "Daily Driver", mapName: "Steal the Crawler for Moses",
+        character: "Lucia", badges: ["Garage Unlock"],
+        synopsis: "Boost a pristine white '82 Canis Crawler off Trader's Union debtors to unlock your first permanent Port Gellhorn garage.",
+        objectives: [
+          "Wait for Moses' text showing a reference photo of a white '82 Canis Crawler jeep.",
+          "Head to the Trader's Union compound on Gellhorn Ave (approaching from the SOUTH side gives the cleanest entry).",
+          "Fight past or stealth around the guards and drive the white '82 Crawler directly into Watkins Auto Parts cleanly — minimize crashes for the full condition bonus!"
+        ],
+        rewards: "$1,250 + $500 Clean Bonus, FREE Port Gellhorn Station Garage, unlocks Vice City Real Estate App, and unlocks Steal Vehicles for Moses (6 jobs)",
+        tips: "Inline Check: Before moving to Vice City, finishing all 6 Moses car thefts rewards Emperor Moses' Sultan in his side garage!"
+      },
+      {
+        id: "m15", num: "15", phase: "Phase III: Dunk's Fence, Free Garage & Switching",
+        title: "Breakfast Run", mapName: "Check on Jason (Starlet Motel)",
+        character: "Lucia & Jason", badges: ["Trophy", "Relationship +"],
+        synopsis: "Jason bounces back to full health, and the couple celebrates with an adrenaline-fueled Port Gellhorn stick-up spree.",
+        objectives: [
+          "Return to Starlet Motel Room 6 after Slam Dunk & Daily Driver (or after Jason phones) to spark Jason's recovery cutscene.",
+          "Drive together to Hank's Waffles Diner first; draw your firearm, aim at staff, and press Square / X to threaten before the 1-minute timer expires, grabbing counter cash.",
+          "Chain stick-ups through the marked liquor store, thrift store, gas station, and second liquor store (keep non-lethal — no need to execute clerks!).",
+          "Hop back in the getaway car under a 2-Star Wanted Level and cut along off-road dirt tracks to shake the police cleanly."
+        ],
+        rewards: "Trophy: Trust (Bronze / 10G), Personal Vehicles active for both Jason & Lucia, large Relationship boost; seamlessly triggers Coffee Break next morning",
+        tips: "Right after Breakfast Run finishes, Lucia's personal car is temporarily impounded by police (setting up Impounded Vehicle) AND Bret Vogel texts Jason for Veteran Hunted!"
+      },
+      {
+        id: "m16", num: "16", phase: "Phase IV: Crew Ops, Delights & Vice City",
+        title: "Coffee Break", mapName: "Auto-Starts After Breakfast Run",
+        character: "Jason & Lucia", badges: ["Choice", "System Unlock"],
+        synopsis: "Run into dirt-bike racer Wyman outside the motel, grab Lucia a $2 coffee, map out four Port Gellhorn scores, and unlock free partner swapping.",
+        objectives: [
+          "Walk across the motel yard toward the cafeteria (Wyman introduces himself on the way and invites you to the Thrillbilly Mud Club).",
+          "Pay $2 at the coffee machine inside the cafeteria to sit down with Lucia.",
+          "CHOICE: Pick whichever target you want to hit first — Kingpin Bowling, Avery Pawn, or the Mud Club — it ONLY sets map order; all 4 side activities appear simultaneously.",
+          "Follow the tutorial back at your car: hold D-Pad Right -> R1/RB to freely switch between Jason and Lucia anytime!"
+        ],
+        rewards: "Free Character Switching + Partner Commands (Meet Up Triangle/Y), BuckMe Silver Tier Upgrade, Unlocks Pawn Shops across Leonida, Unlocks Prepare for Vice City",
+        tips: "Before knocking out the bowling alley or pawn shop, hit Brooks Boatworks NE Port Gellhorn docks FIRST — its upstairs wall map unlocks 3 safes at once (6823, 6969, 0300)!"
+      },
+      {
+        id: "m17", num: "17", phase: "Phase IV: Crew Ops, Delights & Vice City",
+        title: "Prepare for Vice City", mapName: "Save $15,000 in BuckMe",
+        character: "Jason & Lucia", badges: ["Mandatory"],
+        synopsis: "Build up at least $15,000 in BuckMe to fund the move to Vice City — mostly covered once you pull off Afternoon Delight.",
+        objectives: [
+          "Ensure your shared BuckMe account holds at least $15,000 (deposit loose pocket cash at an ATM so it counts!).",
+          "Afternoon Delight nets Vicki's $10,000 BuckMe transfer the next in-game day — cover the remaining $5,000 via Hit Kingpin Bowling (safe 0300), Hit Avery Pawn, Moses' cars, or Stick-Ups.",
+          "Do NOT lock needed moving funds inside Family Savings right now — Family Savings deposits cannot be withdrawn!"
+        ],
+        rewards: "Once $15k + Afternoon Delight are done, Cal texts an ominous article and unlocks Checking Out",
+        tips: "Create Manual Save Slot 8 BEFORE trying Check Out McKittrick Farm, and Slot 9 BEFORE starting Afternoon Delight!"
+      },
+      {
+        id: "m18", num: "18", phase: "Phase IV: Crew Ops, Delights & Vice City",
+        title: "Afternoon Delight", mapName: "Rob Vicki's Boss (Delights Cabaret)",
+        character: "Jason & Lucia", badges: ["Safe Code", "Choice"],
+        synopsis: "Tag-team Delights Cabaret while Vicki stalls inside: Jason goes undercover backstage while Lucia cracks manager Frankie Delight's office safe (2008).",
+        objectives: [
+          "Enter Delights Cabaret as Lucia and talk to Vicki at the bar, then swap to Jason and hop the rear fence when bouncers turn away to sneak into the male dancers' dressing room.",
+          "CHOICE (Mario's Stage Favor): DANCE gives a wild comedy scene buying Lucia time while she loots quietly until caught later (you rescue her, then must buy Jason new clothes at Bargain World). DON'T DANCE starts a faster, loud club shootout right away — payout is identical.",
+          "As Lucia, slip through the bar kitchen to Frankie Delight's back office safe beside the filing cabinet and enter code 2008 (saved to Notes from Vicki).",
+          "Loot the marked bills + loose desk cash, shoot out past club security & pursuing bikers, lose the cops, and swap outfits if Jason danced."
+        ],
+        rewards: "$10,000 BuckMe cut sent by Vicki the next in-game day + marked bills + office cash",
+        tips: "CRITICAL CHECKPOINT NEXT: Immediately after Afternoon Delight (and Vicki's $10k transfer), STOP before opening the Starlet Motel bathroom door — make Manual Save Slot 10 and finish every Chapter 2 Hard Missable!"
+      },
+      {
+        id: "m19", num: "19", phase: "Phase IV: Crew Ops, Delights & Vice City",
+        title: "Checking Out", mapName: "Move to Vice City (Room 6 Bathroom Door)",
+        character: "Jason & Lucia", badges: ["Point of No Return", "Trophy", "Free Weapon", "Relationship +"],
+        synopsis: "Hitmen crash your Starlet Motel checkout, forcing a frantic parking-lot firefight and highway motorcycle-to-car stunt straight into Vice City.",
+        objectives: [
+          "BEFORE OPENING THE BATHROOM DOOR: Verify Slot 10 saved, all 5 Hard Missables + 5 Motel Collectibles grabbed, Wyman's parking lot encounter done, and $15k+ ready (walking inside Room 6 is still safe — ONLY interacting with the bathroom door launches the finale).",
+          "When [[spoiler:gunmen ambush outside Room 6]], immediately turn to the Room 6 BED as Jason and pick up the FREE Moreland 850 Shotgun before stepping outdoors!",
+          "Fight across the parking lot using parked cars for cover to reach Lucia in the cafeteria, then switch to Lucia to hold back incoming waves.",
+          "Follow Jason to the highway, drop the hostile biker, steal his motorcycle, and sprint down the highway tracking Jason's pink getaway marker (don't crash!).",
+          "STUNT PROMPT: Ride tightly alongside Jason's car and hold Square / X to leap in! (Note: abandoning Lucia hurts your Relationship — never leave her behind; restart mission if dying despawns Jason's marker.)",
+          "Lean out as Lucia shooting police tires [[spoiler:until the Vice City transition cutscene rolls]]."
+        ],
+        rewards: "Trophy: T**s Ass Drug Money (Bronze / 20G), Unlocks Chapter 3: Welcome to Vice City (registered cars wait in impound -> Get Your Wheels)",
+        tips: "Welcome to Vice City! Your money, guns, and Port Gellhorn progress all carried safely forward."
+      }
+    ];
+
+    const CUTOFFS = [
+      {
+        id: "gate1",
+        triggerMissionId: "m07",
+        gate: "Gate 1: Same-Day Window & Free Car Prep (After Girls' Trip / Before Moses)",
+        severity: "high",
+        deadline: "Before sleeping after Girls' Trip & BEFORE driving into Watkins Auto Parts",
+        items: [
+          { id: "c_g1_vicki_dance", label: "SAME-DAY SCENE: Visit Delights Cabaret between 3:00 PM & 6:00 PM right after Girls' Trip (do not sleep or advance story) to watch Vicki's dance" },
+          { id: "c_g1_save7", label: "Save Manual Slot 7 after Girls' Trip before starting Moses (Take a Vehicle to Moses)" },
+          { id: "c_g1_bestcar", label: "Scan & steal a high-value NO-TRACKER Standout (Charred Toros $8,950 / Devil's Rope Gauntlet $8,500 / Black Moth Kamacho $6,700 / test Emerus $29,900) to get your 1st Moses registration FREE instead of the Montagne XL" }
+        ]
+      },
+      {
+        id: "gate2",
+        triggerMissionId: "m15",
+        gate: "Gate 2: Early Port Gellhorn Trophy-Risk & Companion Prep",
+        severity: "high",
+        deadline: "Before attempting Kyle's airstrip quest & immediately after Coffee Break",
+        items: [
+          { id: "c_g2_save8", label: "BUG PROTECTION: Create Manual Save Slot 8 BEFORE attempting Kyle's Check Out McKittrick Farm (if Kyle dies or plane crashes, follow-up Strangers & Freaks missions can stall!)" },
+          { id: "c_g2_brooks", label: "Raid Brooks Boatworks Docks (NE Port Gellhorn) early and examine the upstairs wall map to auto-learn safe codes 6823, 6969, and 0300" },
+          { id: "c_g2_wyman", label: "Help Wyman tune his Dominator in the Starlet Motel parking lot as Lucia ('Car Trouble?') -> rev on cue for +3% Focus & $50 via BuckMe" }
+        ]
+      },
+      {
+        id: "gate3",
+        triggerMissionId: "m19",
+        gate: "Gate 3: HARD POINT OF NO RETURN — Before Checking Out (Move to Vice City)",
+        severity: "critical",
+        deadline: "After Afternoon Delight, BEFORE interacting with Starlet Motel Room 6 Bathroom Door",
+        items: [
+          { id: "c_g3_save10", label: "Create untouched Manual Save Slot 10 after Afternoon Delight & before touching the Room 6 bathroom door" },
+          { id: "c_g3_gun", label: "HARD MISSABLE 1/5 — Pick Up a Gun: Visit Gellhorn Outfitters as Lucia and buy a gun or retrieve one from the green Weapon Locker" },
+          { id: "c_g3_hair", label: "HARD MISSABLE 2/5 — New Look: Visit Pearl House Hair Salon (south Port Gellhorn) as Lucia and change hair or makeup" },
+          { id: "c_g3_clothes", label: "HARD MISSABLE 3/5 — How Do I Look?: Visit Bargain World as Lucia and buy BOTH a top and bottoms" },
+          { id: "c_g3_necklace", label: "HARD MISSABLE 4/5 — Behind on Payments: Speak to Linda at reception as Lucia and pay the $900+ motel bill to recover Lucia's Necklace (if bought in Ch. 1)" },
+          { id: "c_g3_wyman_chk", label: "HARD MISSABLE 5/5 — Confirm Wyman's Dominator tune-up in the Starlet Motel parking lot is completed" },
+          { id: "c_g3_card_mar", label: "Motel Collectible 1/5 (URGENT — Kitchen closes!): Victor Maravilla Card pinned to the fridge in the Starlet Motel cafeteria/kitchen" },
+          { id: "c_g3_card_vic", label: "Motel Collectible 2/5: Vicki Card on the floor beside the toilet in the motel office bathroom" },
+          { id: "c_g3_card_bry", label: "Motel Collectible 3/5: Bryson Powers Card on top of a washing machine in the motel laundry room" },
+          { id: "c_g3_book_hmh", label: "Motel Collectible 4/5: 'Help Me Help You Help Me' book on the Starlet Motel reception office desk (Examine)" },
+          { id: "c_g3_book_wiz", label: "Motel Collectible 5/5: 'Children of Wizard Wang' book on the motel cafeteria counter near the radio (Examine)" },
+          { id: "c_g3_bank", label: "Confirm at least $15,000 is banked in BuckMe (deposit loose pocket cash at an ATM so you don't lose wallet cash in the final fight)" }
+        ]
+      },
+      {
+        id: "gate4",
+        triggerMissionId: "m19",
+        gate: "Gate 4: During Mission 19 — Checking Out Execution Check",
+        severity: "critical",
+        deadline: "Inside Room 6 before stepping outside & during highway pursuit",
+        items: [
+          { id: "c_g4_bedgun", label: "Grab the FREE Moreland 850 Shotgun lying on the Starlet Motel Room 6 bed as Jason before stepping out to fight" },
+          { id: "c_g4_stay", label: "Bike Chase: Steal the hitman's bike as Lucia, pull alongside Jason's car, and hold Square/X to leap inside (do NOT leave Lucia behind!)" }
+        ]
+      }
+    ];
+
+    const SIDE_QUESTS = [
+      {
+        id: "sq_alvan",
+        title: "Alvan West — Gellhorn's Missing Tourists (\"Creepy Photos\")",
+        tag: "Counts for Strangers & Freaks Trophy",
+        trophyNote: "Trigger early in Port Gellhorn! Completing both parts advances the 8-strand Strangers & Freaks trophy.",
+        parts: [
+          {
+            id: "sq_al_1",
+            name: "1. Motel Lobby Tip Line & Find the Trophy Room Bunker",
+            steps: "Inspect the 3 Missing Persons flyers on the Starlet Motel lobby wall to save the Tip Line number. Drive across the street from Moses' Watkins Auto Parts shop to the large locked bunker — go around to the BACK-RIGHT CORNER to crawl through the small hidden gap, pass the red-lit darkroom, and zoom/examine all 3 locker photos onto your phone.",
+            reward: "Unlocks all 3 Missing Persons photo clues (purple Trophy Room marker)"
+          },
+          {
+            id: "sq_al_2",
+            name: "2. Locate All 3 Victims & Return to Trophy Room (Lucia + Jason Active)",
+            steps: "(1) Tree Photo: West lake outside the strip — don't drive into deep water; wade out to the submerged car and call the tip line. (2) Junkyard Photo: Junkyard right of the Pay 'n' Spray — circle behind the building away from hostile NPCs and open the trunk of the pink 'PRTYGRL' car against the fence. (3) Water Tower Photo: Trailer park behind the north Port Gellhorn water tower — enter the green trailer and lift the floor panel. Ensure BOTH Jason and Lucia are active together, then return through the bunker crawlspot as Lucia to finish Missing Person (Return to the Trophy Room).",
+            reward: "Strangers & Freaks Trophy strand +1 (+ Multiple story endings)"
+          }
+        ]
+      },
+      {
+        id: "sq_kyle",
+        title: "Kyle McKittrick — Crop Duster & Final Chapter",
+        tag: "Counts for Strangers & Freaks (Save Slot 8 First!)",
+        trophyNote: "WARNING: If Kyle dies or his plane crashes during #1, quests #2 & #3 can stall! Keep Slot 8; workaround: steal the plane at McKittrick Farm so Kyle texts you.",
+        parts: [
+          {
+            id: "sq_ky_1",
+            name: "1. Check Out McKittrick Farm",
+            steps: "Read Kyle's pilot-job poster outside Starlet Motel reception or inside the cafeteria, then drive to the airstrip east of the motel. Help injured Kyle by flying his crop duster, dusting all marked field passes cleanly, and landing back at the strip.",
+            reward: "$400 cash + unlocks Collect Chemicals for Kyle"
+          },
+          {
+            id: "sq_ky_2",
+            name: "2. Collect Chemicals for Kyle (Choice) & 3. Buddy? (Ch. 3)",
+            steps: "Wait for Kyle's call, then confront Final Chapter bikers holding his chemical van. CHOICE: Pay $5,000 for zero fight/heat, OR try to Negotiate (triggers gunfight + 2-Star chase stealing the van — pays the same $1,000 either way!). Kyle's finale 'Buddy? (Check on Kyle)' surfaces later in Chapter 3.",
+            reward: "$1,000 payout + Standout Vehicle reward + Strangers & Freaks Trophy strand +1"
+          }
+        ]
+      },
+      {
+        id: "sq_moses",
+        title: "Moses Watkins — Steal Vehicles for Moses (All 6 + Sultan)",
+        tag: "Repeatable Across Chapters & 100% Task Credit",
+        trophyNote: "Unlocks right after Daily Driver. Each vehicle delivered cleanly grants +$500 Bonus + counts toward 100 Optional Tasks!",
+        parts: [
+          { id: "sq_mo_1", name: "1/6: Declasse Yosemite 1500 (~$1,785)", steps: "Search SW Port Gellhorn near Bastion St. Yellow pickup sits on a driveway east side being hooked by a tow truck — knock out the tow driver, drop the truck off the hook, and deliver cleanly.", reward: "~$1,785 + up to $500 Bonus" },
+          { id: "sq_mo_2", name: "2/6: Karin '85 Futo (~$1,250)", steps: "South tip of Draper Island docks (NW Port Gellhorn) by the Postal building. Park outside to stay silent, hop the fence into west lockup garages, open the shutter via the wall button beside the red Futo, and drive out.", reward: "~$1,250 + Condition Bonus" },
+          { id: "sq_mo_3", name: "3/6: Annis '95 Hellion (~$1,400)", steps: "White SUV in a bungalow driveway on Orchard Ave (south Port Gellhorn). Calm the yard dog first, crack the Hellion with your Slim Jim, and return to Watkins Auto Parts.", reward: "~$1,400 + Condition Bonus" },
+          { id: "sq_mo_4", name: "4/6: BF '77 Bandito ($3,350 + $500)", steps: "Northeastern Buckskin Swamp off-road race track (SE Kelly County). Send your partner away FIRST (1-seat buggy!), talk to the silver Bandito driver so he steps out, jump in, and outrun chasing racers.", reward: "$3,850 w/ clean bonus" },
+          { id: "sq_mo_5", name: "5/6: Declasse '74 Vamos (~$4,200 + $500)", steps: "Armed compound NE of Grayson (Rockledge Rd). Clear or sneak past locals, inspect the house walls (covered in '2727' plates), punch 2727 into the east shed keypad, open shutter, and outrun roadblocks.", reward: "~$4,700 w/ clean bonus" },
+          { id: "sq_mo_6", name: "6/6: Western Nightblade ($6,330) + Collect Moses' Gift", steps: "Final Chapter MC gang compound (Irons Building Supply, Ambrosia). Bring armor & long guns, vault north green container if sneaking, clear the lower garage (grab Final Chapter KVGA-12 & drugs too!), and deliver Nightblade -> unlocks 'Collect Moses' Gift' side garage holding custom Emperor Moses' Sultan ($3,800 sell or $1,600 keep!).", reward: "~$18,000+ total + Unique Emperor Moses' Sultan" }
+        ]
+      },
+      {
+        id: "sq_billy",
+        title: "Billy & The Thrillbillies (Chapter 2 Dirt-Bike Arc)",
+        tag: "Leads to Trophy: The Lone Rider (Ch. 3)",
+        trophyNote: "Not missable! Starts in Chapter 2 (Wyman invites you during Coffee Break) and finishes in Ch. 3 with Mall Rats, The Impaler & Hometown Heroes.",
+        parts: [
+          {
+            id: "sq_bi_1",
+            name: "1. Thrillbillies (Check Out the Mud Club)",
+            steps: "Check Billy's Mud Club flyer at Starlet Motel or ride out after Coffee Break's Wyman intro. Compete in the Thrillbillies dirt-bike mud race — aim for top placement for max prize money.",
+            reward: "Cash prize + unlocks Twist Wrist, Smash, Grab"
+          },
+          {
+            id: "sq_bi_2",
+            name: "2. Twist Wrist, Smash, Grab (Join Billy on a Job)",
+            steps: "Meet Billy's crew on dirt bikes (bring Sticky Bombs or grab provided ones), intercept the armored van, blow the rear doors open, grab the loot, and talk/calm/leave the guard (dialogue only). Keep or sell the free Highwayman Sanchez dirt bike.",
+            reward: "$2,000 cash + Highwayman Sanchez dirt bike (+ up to $4,500 combined haul)"
+          }
+        ]
+      },
+      {
+        id: "sq_bret",
+        title: "Bret Vogel — Veteran Hunted & 15 Target Decks (JASON ONLY)",
+        tag: "Required for 100% Completion (All 15 Target Decks!)",
+        trophyNote: "Unlocks AFTER Breakfast Run when playing specifically as JASON (he won't text Lucia). All 15 Target Decks carry into Ch. 3+ & post-game.",
+        parts: [
+          {
+            id: "sq_br_1",
+            name: "Veteran Hunted (Meet Bret) — Northern Lummox County",
+            steps: "Switch to Jason after Breakfast Run until army buddy Bret Vogel texts. Meet Bret at his roadside hut north of Port Gellhorn, ride in his truck, and complete the Focus scent-trail & pristine-shot hunting tutorial.",
+            reward: "Unlocks Hunting + Bret's 15 Target Decks"
+          },
+          {
+            id: "sq_br_2",
+            name: "Bret's Target Decks (Decks 1–15 Checklist Milestones)",
+            steps: "Requires GOOD or PRISTINE carcasses matching exact species names (check Map -> Activities -> Target Deck; regular turkey will NOT substitute for Leonida Wild White Tom!). Milestones: Deck 1 rewards Wortham W-22 rifle (~$885); Deck 4 unlocks Killtelligence camo outfit; Decks 13–15 are unique Snapmatic Panther, Coyote & White Fox.",
+            reward: "Wortham W-22 Rifle, Killtelligence Camo & 100% Requirement Cleared"
+          }
+        ]
+      },
+      {
+        id: "sq_pgjobs",
+        title: "Port Gellhorn Optional Heists & Police Impound (Post-Coffee Break)",
+        tag: "Let's Go Bowling Trophy + Free Car Recovery",
+        trophyNote: "Unlocked simultaneously in Coffee Break. If skipped during Chapter 2, Avery Pawn & Kingpin Bowling stay available/respawn in Chapter 3.",
+        parts: [
+          {
+            id: "sq_pg_bow",
+            name: "Hit Kingpin Bowling (Safe Code 0300 -> Let's Go Bowling Trophy)",
+            steps: "Bring Sticky Bombs, 5 Zombix & Armor (consider calling partner via Hold D-Pad Right + Triangle/Y). Loot ALL THREE Key Valuables before fleeing: (1) Crowex Octane 'Orca' Luxury Watch in SE room, (2) Gutterball Moreland 850 shotgun on lit NE pool table, and (3) Office Safe via code 0300 or Sticky Bomb -> escape 2-Star cops!",
+            reward: "Trophy: Let's Go Bowling (Bronze) + Gutterball Moreland 850 + Crowex 'Orca' Watch"
+          },
+          {
+            id: "sq_pg_pawn",
+            name: "Hit Avery Pawn (Port Gellhorn Smash 'n' Grab)",
+            steps: "Hold up staff (L3+R3 Focus finds who knows the randomized back-room safe code — or blow it with a Sticky Bomb), smash glass jewelry cases, shoot local CCTV, shake 2–3 Star cops, and fence goods at Dunk's trailer (or save jewelry for Vice City).",
+            reward: "$4,500–$12,000 haul + Smash 'n' Grab progress"
+          },
+          {
+            id: "sq_pg_imp",
+            name: "Impounded Vehicle (Port Gellhorn Police Station)",
+            steps: "After Breakfast Run, Lucia's personal vehicle sits inside the green-icon Port Gellhorn impound. Smash out through the fence (triggers 2-Star police chase) and evade cops — or later pay Scooter Bros ($0 with $12,500 Premium daily pickups).",
+            reward: "Restores Lucia's registered personal vehicle"
+          }
+        ]
+      },
+      {
+        id: "sq_bonus",
+        title: "Carryover & Bonus Strands (Kirk & Wyman)",
+        tag: "Mr. Mangrove Finale + Ultimate Edition Cars",
+        trophyNote: "Finish Kirk's Chapter 1 Skunk Ape arc at night as Lucia; Wyman's parking lot encounter is for all players (extra car quests are Ultimate Edition).",
+        parts: [
+          {
+            id: "sq_bo_kirk",
+            name: "Kirk — Help Kirk Find Mr. Mangrove (NIGHT ONLY as Lucia)",
+            steps: "Once night falls near Cottonmouth Lake, meet Kirk as Lucia with the unique Mister Mangrove Laird 350 tranquilizer rifle. Play through the spore hallucination (frog catching flies -> helicopter chase) and decide: Shoot Mr. Mangrove ($10,000), Shoot Kirk ($0), or Don't Shoot ($0).",
+            reward: "Unique Mister Mangrove Laird 350 + up to $10,000 + Strangers & Freaks Trophy credit"
+          },
+          {
+            id: "sq_bo_wy",
+            name: "Wyman's Dominator (All Editions) + Find Cars for Wyman (Ultimate Edition)",
+            steps: "ALL EDITIONS: Help Wyman tune his Dominator in the Starlet Motel parking lot as Lucia before Checking Out (+3% Focus & $50). ULTIMATE EDITION: Wyman texts sets of hidden classic kits/standouts (Transgressor, Riata, Mamba GT, Reynolds Kit Car).",
+            reward: "+3% Focus Boost + $50 (Ultimate Edition bonus rides)"
+          }
+        ]
+      }
+    ];
+
+    const CODES = [
+      { code: "2008", target: "Delights Cabaret Manager Office Safe", source: "Afternoon Delight — Vicki texts code; holds marked bills behind bar kitchen" },
+      { code: "6823", target: "Brooks Boatworks (Port Gellhorn Docks) Safe", source: "Upstairs wall map (east fence entry) — reveals 6823, 6969 & 0300 all at once!" },
+      { code: "6969", target: "La Cascara Motel Back-Room Safe", source: "Brooks Boatworks wall map — Kolt & Associates motel stash (~$2,481)" },
+      { code: "0300", target: "Kingpin Bowling Office Safe", source: "Brooks Boatworks wall map — needed for Let's Go Bowling trophy (or Sticky Bomb)" },
+      { code: "2727", target: "Grayson Shed Keypad (Declasse '74 Vamos)", source: "Moses Vehicle #5 — '2727' license plates plastered on house wall near bedroom" },
+      { code: "5710", target: "Port Gellhorn Trailer Safe", source: "Circled on green workbench sticky note inside trailer (~$84+ & card/loot)" },
+      { code: "1982", target: "Final Chapter MC Hideout Safe (Ambrosia)", source: "Matches the 1982 Final Chapter MC banner on wall (~$3,045 total safe/pickups)" }
+    ];
+
+    const WEAPONS = [
+      { id: "w_gutter", name: "Gutterball Moreland 850", type: "Unique Pump Shotgun", missable: false, location: "Weapon case on lit NE pool table inside Kingpin Bowling (Port Gellhorn)", notes: "Required 1 of 3 Key Valuables for Let's Go Bowling trophy! Custom bowling-themed finish." },
+      { id: "w_short", name: "Final Chapter Shortstraw", type: "Unique Double-Barrel / Sawed Shotgun", missable: false, location: "Pedestal inside Hog Stars Garage (behind Big Joe's Car Wash, Ambrosia)", notes: "Pick up while grabbing the Bravado Devil's Rope Gauntlet! Swapping does NOT erase purchased longarms from lockers." },
+      { id: "w_kvga", name: "Final Chapter KVGA-12", type: "Unique Auto Shotgun", missable: false, location: "Irons Building Supply (Final Chapter MC compound, Ambrosia)", notes: "Grab during Moses' 6th car job (Western Nightblade) for massive close-quarters firepower." },
+      { id: "w_vatra", name: "Kolt & Associates Vatra", type: "Unique Tactical SMG", missable: false, location: "June Import & Export warehouse (Port Gellhorn)", notes: "Kolt-modded SMG found during the June Warehouse raid (also spawns Truth & Justice Caracara outside)." },
+      { id: "w_bed850", name: "Standard Moreland 850 Shotgun", type: "Free Story Shotgun", missable: false, location: "Lying on Room 6 Bed at Starlet Motel as Checking Out shootout begins", notes: "Motel-bed spawn disappears after Checking Out, but standard Moreland 850 stays purchasable in stores." },
+      { id: "w_wortham", name: "Wortham W-22", type: "Small Game Hunting Rifle", missable: false, location: "Reward from Bret's Target Deck #1 (after Veteran Hunted as Jason)", notes: "Cleanest weapon for Pristine small-game kills in Bret's later Target Decks." },
+      { id: "w_drifter", name: "Darknite Drifter ($2,420)", type: "Exclusive Double-Barrel Shotgun", missable: false, location: "Purchased exclusively at Gellhorn Outfitters ($2,420)", notes: "Cannot be customized; wait to buy until your $15,000 Vice City fund is safely covered (shop stays open later)." }
+    ];
+
+    const HIDEOUTS = [
+      {
+        id: "h_brooks",
+        name: "Brooks Boatworks — HIT FIRST! (NE Port Gellhorn Docks)",
+        payout: "$4,395+ Cash + Unique Truck + 3 Safes Map",
+        security: "High (Kolt & Associates Docks — East Fence Breach)",
+        keyValuables: [
+          "WALL MAP UPSTAIRS: Immediately reveals 6823 (Brooks), 6969 (La Cascara) & 0300 (Kingpin Bowling) in Notes!",
+          "Keypad Safe (Code 6823 -> ~$2,635) + 2nd Break-Open Safe (~$1,760 pickup)",
+          "Vapid Smuggler Caracara modded 4x4 (~$5,550 registration / no tracker)"
+        ]
+      },
+      {
+        id: "h_bowling",
+        name: "Kingpin Bowling (Port Gellhorn — Unlocks in Coffee Break)",
+        payout: "$2,152+ Safe + Unique Shotgun + Trophy",
+        security: "High (Kolt & Associates — Bring Armor, 5 Zombix & Sticky Bomb)",
+        keyValuables: [
+          "Office Safe (Code 0300 or Sticky Bomb) + Desk Note (~$2,152+)",
+          "Gutterball Moreland 850 Shotgun on lit NE pool table",
+          "Crowex Octane 'Orca' Luxury Watch (SE room) -> triggers Let's Go Bowling Trophy!"
+        ]
+      },
+      {
+        id: "h_cascara",
+        name: "La Cascara Motel (Port Gellhorn)",
+        payout: "$2,481+ Safe + Nitrous Muscle Car",
+        security: "Medium/High (Kolt & Associates Hideout)",
+        keyValuables: [
+          "Back-room Safe (Code 6969 -> ~$2,481)",
+          "Vapid Firebug Dominator parked right outside (Supercharged + Nitrous, no tracker, only $2,950 Moses fee!)"
+        ]
+      },
+      {
+        id: "h_june",
+        name: "June Import & Export Warehouse (Port Gellhorn)",
+        payout: "$1,221+ + Unique SMG + 6-Slot Truck",
+        security: "Medium (Kolt & Associates Drug Warehouse)",
+        keyValuables: [
+          "Break-Open Office Safe (use right stick lock sweet spot — no code needed!)",
+          "Kolt & Associates Vatra Unique SMG + Vapid Truth & Justice Caracara ($5,550 fee, no tracker)"
+        ]
+      },
+      {
+        id: "h_ambrosia",
+        name: "Hog Stars Garage & Irons Building Supply (Ambrosia)",
+        payout: "2 Unique Shotguns + Supercar-Pace Muscle Car + Bike",
+        security: "High (Final Chapter MC Bikers)",
+        keyValuables: [
+          "Hog Stars Garage (behind Big Joe's Car Wash): Final Chapter Shortstraw shotgun on pedestal + Bravado Devil's Rope Gauntlet ($8,500 fee, built-in nitrous)",
+          "Irons Building Supply: Final Chapter KVGA-12 Auto Shotgun + Safe (Code 1982) + Western Nightblade (Moses #6)"
+        ]
+      }
+    ];
+
+    const MOSES_CARS = [
+      { car: "Progen Purple Drank / Royal Ruby Emerus", fee: "$29,900*", stats: "Speed 8.5–8.6 • Handling 8.8 (No Tracker)", where: "Purple Drank: Chatfield Storage container (Waxman Is.) | Royal Ruby: Vespucci Mansion open garage. (*Test if Register reads FREE at Moses; else use Ch. 3 Pay 'n' Spray.)" },
+      { car: "Pegassi Charred Toros (#1 Overall Pick)", fee: "$8,950 (FREE 1st)", stats: "Fastest SUV • 4 Seats • 6 Trunk Slots (No Tracker)", where: "Front yard of San4San trap house, La Perle. DO NOT repaint or charred look vanishes! Sells ~$22,800." },
+      { car: "Bravado Devil's Rope Gauntlet", fee: "$8,500 (FREE 1st)", stats: "Speed 8.3 (Supercar Pace) + Built-in Nitrous", where: "Hog Stars Garage behind Big Joe's Car Wash, Ambrosia (grab Final Chapter Shortstraw while inside!)." },
+      { car: "Canis Black Moth Kamacho", fee: "$6,700 (FREE 1st)", stats: "Handling 8.3 Off-Road • 6 Seats • 6 Slots • Winch-Ready", where: "La Polilla Negra safehouse garage, Watson Bay (take BEFORE starting Moses mission; do NOT repaint!)." },
+      { car: "Vapid Truth & Justice Caracara", fee: "$5,550 (FREE 1st)", stats: "8.4 Off-Road • 6 Slots • Short Drive from Moses", where: "June Import & Export yard, Port Gellhorn (grab Kolt Vatra SMG too)." },
+      { car: "Vapid Firebug Dominator", fee: "$2,950", stats: "Supercharged + Nitrous Muscle (Cheaper to pay cash!)", where: "La Cascara Motel next door to Moses, Port Gellhorn." },
+      { car: "Emperor Moses' Sultan", fee: "~$1,600", stats: "Clean Custom Street Tuner • 4 Slots", where: "Moses' side garage after finishing all 6 Steal Vehicles for Moses jobs." },
+      { car: "Declasse Burrito '98", fee: "$8,000", stats: "10 Trunk Storage Slots (Max Robbery Hauler)", where: "Street traffic around Port Gellhorn (verify Tracker: None via WAiNK!)." }
+    ];
+
+    const COLLECTIBLES_CH2 = [
+      { id: "col2_hmh", cat: "Starlet Book (URGENT)", title: "Help Me Help You Help Me (Cecilia Richardson)", where: "Starlet Motel reception office desk — press Examine before Checking Out" },
+      { id: "col2_wiz", cat: "Starlet Book (URGENT)", title: "Children of Wizard Wang (Brenton Marshall)", where: "Starlet Motel cafeteria counter beside window & radio — Examine" },
+      { id: "col2_mar", cat: "Starlet Card (URGENT)", title: "Victor Maravilla (Los Santos Corkers)", where: "Pinned to kitchen fridge inside Starlet Motel lounge (kitchen closes at Checking Out!)" },
+      { id: "col2_bry", cat: "Starlet Card (Motel)", title: "Bryson Powers", where: "On top of a washing machine in Starlet Motel laundry room (first right outside Room 6)" },
+      { id: "col2_vic", cat: "Starlet Card (Motel)", title: "Vicki Card", where: "On the floor beside the toilet in Starlet Motel office bathroom" },
+      { id: "col2_orca", cat: "Luxury Watch (Style)", title: "Crowex Octane 'Orca'", where: "South-east room inside Kingpin Bowling during Hit Kingpin Bowling (counts for Let's Go Bowling!)" },
+      { id: "col2_maivia", cat: "Pounders Card (44017)", title: "Laki Maivia (Bronze)", where: "Inside microwave safe (Code 44017) in abandoned Cottonmouth Lake trailer" },
+      { id: "col2_noflush", cat: "WAiNK 10/10 Reward", title: "All 10 #NOFLUSHERS Tags -> Andrew Node's Thrax", where: "Scan all 10 tags via WAiNK -> unlocks Starfish Island mansion garage holding game's fastest car (9.2 speed, No Tracker, $70k reg)" }
+    ];
+
+    const RELATIONSHIP_LEVELS = [
+      { tier: "1/4", name: "Running on Empty", effect: "Relationship strained; cold dialogue and distant reactions." },
+      { tier: "2/4", name: "Not So Hot", effect: "Friction surfaces during shared scenes and debriefs." },
+      { tier: "3/4", name: "Crazy in Love (Ch. 1 Target)", effect: "Unlocks first secret romance scenes starting in Ch. 2." },
+      { tier: "4/4", name: "Hot Together (Ch. 2 Goal)", effect: "Maximum bond! Unlocks intimate animations, idle affection & extra open-world reactions." }
+    ];
+
+    const RELATIONSHIP_ACTIONS = [
+      { id: "rel2_1", type: "gain", when: "Just Moved In", action: "Buy all 8 care supplies from Alpha Store and return cleanly to Room 6" },
+      { id: "rel2_2", type: "gain", when: "Girls' Trip", action: "Pick Defuse both times at car wash (keeps Lucia calm & Professional)" },
+      { id: "rel2_3", type: "gain", when: "Behind on Payments", action: "Pay Linda $900+ as Lucia to reclaim Tomas's Necklace (if bought in Ch. 1)" },
+      { id: "rel2_4", type: "gain", when: "Breakfast Run", action: "Rob the 5 stores together and return safely to Starlet Motel" },
+      { id: "rel2_5", type: "gain", when: "Coffee Break", action: "Buy Lucia's $2 coffee & hold D-Pad Right near partner for Check-In / Hold Hands" },
+      { id: "rel2_6", type: "gain", when: "Motel Free Roam", action: "Exercise together outside by the Starlet Motel pool (restores Jason's fitness + dates boost)" },
+      { id: "rel2_7", type: "gain", when: "Free Roam & BuckMe", action: "Compliment new clothes/hairstyles, share snacks/drinks (L2/LT), reply to WhatUp selfies & fund Family Savings" },
+      { id: "rel2_8", type: "gain", when: "Checking Out", action: "Leap cleanly from motorcycle into Jason's car (Hold Square/X) — escape to Vice City TOGETHER" },
+      { id: "rel2_l1", type: "loss", when: "Checking Out", action: "Abandon Lucia / drive away solo during the Checking Out escape (-Heart)" },
+      { id: "rel2_l2", type: "loss", when: "Irredeemable Profile", action: "Pushing Jason or Lucia into permanent 'Irredeemable' status (-Relationship strain)" },
+      { id: "rel2_l3", type: "loss", when: "Ignoring Calls", action: "Ignoring partner texts/calls or running solo nonstop after Coffee Break skips quick heart gains" }
+    ];
+
+    const CRIMINAL_PROFILES = [
+      { level: "Professional", focus: "Defusing, sparing targets & non-lethal limb shots", cops: "Normal", surrender: "Yes", reversible: "Best Ending & Stealth Focus Bonus Path" },
+      { level: "Hardened", focus: "Lethal force in free roam / mixed actions", cops: "Normal", surrender: "Yes", reversible: "Yes, shifts up with non-lethal mercy" },
+      { level: "Violent", focus: "Headshots & executions", cops: "Normal", surrender: "Yes", reversible: "Yes" },
+      { level: "Psycho", focus: "Rampages & frequent civilian/cop kills", cops: "May shoot on sight", surrender: "NO", reversible: "Yes, slowly (scratched icon = warning!)" },
+      { level: "Irredeemable", focus: "Sustained mass bloodshed", cops: "Shoot on sight faster", surrender: "NO", reversible: "NO — PERMANENT & hurts relationship" }
+    ];
+
+    const CHOICES = [
+      { mission: "Girls' Trip", prompt: "Car Wash Kolts: Defuse vs Provoke (x2)", impact: "RECOMMENDED: Defuse twice ends it non-violently and awards Professional profile points for Lucia." },
+      { mission: "Moses (Car Choice)", prompt: "Bring stolen No-Tracker Standout vs Montagne XL", impact: "HIGH VALUE: First registration is FREE — bring Charred Toros ($8,950) / Gauntlet ($8,500) / test Emerus ($29,900)." },
+      { mission: "Collect Chemicals for Kyle", prompt: "Pay bikers $5,000 vs Negotiate", impact: "Paying skips the firefight cleanly. Haggling fails -> gunfight + 2-Star chase. Kyle pays $1,000 either way." },
+      { mission: "Coffee Break", prompt: "Choose Bowling, Pawn Shop, or Mud Club first", impact: "Order only! All activities mark on the map simultaneously right after coffee." },
+      { mission: "Twist Wrist, Smash, Grab", prompt: "Armored van guard: Calm, Threaten, or Leave", impact: "Flavor only — same $2,000 payout regardless." },
+      { mission: "Afternoon Delight", prompt: "Stage favor for Mario: Dance vs Don't Dance", impact: "Dance = comedy stage scene + Lucia loots quietly before rescue (buy Jason clothes afterward). Don't Dance = fast loud shootout. Same $10,000." },
+      { mission: "Help Kirk Find Mr. Mangrove", prompt: "Shoot Mr. Mangrove vs Shoot Kirk vs Don't Shoot", impact: "Shoot Mr. Mangrove pays $10,000; shooting Kirk or sparing both pays $0." },
+      { mission: "Checking Out", prompt: "Wait/jump for Lucia vs Escape alone", impact: "Leaving Lucia strains your Relationship — pull next to Jason's car and hold Square/X to stick together." }
+    ];
+
+    const BUCKME_TIERS = [
+      { tier: "Buckin' Broke (Ch. 1 Goal)", savings: "$5,000", checkingCap: "$15,000", perk: "Already survived Ch. 1 — base cap in early Ch. 2" },
+      { tier: "BuckMe Silver (Post-Coffee Break)", savings: "$10,000 goal / +$2k interest", checkingCap: "$100,000", perk: "Unlocks automatically after Coffee Break; deposits $5k Family Savings goal -> later pays $2,000 bonus interest (WARNING: savings can't be withdrawn!)" },
+      { tier: "Scooter Bros Regular vs Premium", savings: "$12,500 Premium", checkingCap: "3 Free Pickups/Day", perk: "Regular charges per delivery; $12,500 Premium gives 3 daily repaired + refueled deliveries INCLUDING Police Impound recovery!" },
+      { tier: "BuckMe Gold (Ch. 3)", savings: "$100,000", checkingCap: "$500,000", perk: "Unlocks after Credit Check (20% off garage purchases)" }
+    ];
+
+    const FENCES = [
+      { name: "Dunk's Trailer (Ch. 2 Main)", area: "Central Port Gellhorn", window: "Slam Dunk -> Rest of Game", narc: "Low", jew: "Low", bills: "Very Low", pay: "Drop box outside trailer" },
+      { name: "Tyrone (Ch. 3+ Best Narcotics)", area: "La Perle, Vice City", window: "Chapter 3 onward", narc: "Highest*", jew: "Medium", bills: "Medium", pay: "Cash" },
+      { name: "Yasmani (Ch. 3+ Best Valuables)", area: "Little Cuba, Vice City", window: "Chapter 3 onward", narc: "Medium", jew: "High", bills: "High", pay: "Cash" }
+    ];
+
+    const TROPHIES_CH2 = [
+      { id: "tr2_trust", name: "Trust", tier: "Bronze / 10G", how: "Complete Mission 15: Breakfast Run (automatic story trophy)." },
+      { id: "tr2_bowl", name: "Let's Go Bowling", tier: "Bronze (Hidden)", how: "Loot ALL 3 Key Valuables at Kingpin Bowling (Orca Watch, Gutterball Moreland 850, Safe 0300) and escape cops." },
+      { id: "tr2_tadm", name: "T**s Ass Drug Money", tier: "Bronze / 20G", how: "Complete Mission 19: Checking Out / Chapter 2 Finale (automatic story trophy)." },
+      { id: "tr2_sf2", name: "Strangers & Freaks (8 Strands)", tier: "Bronze", how: "Complete Kyle McKittrick, Alvan (Missing Tourists) & finish Kirk's Mr. Mangrove finale toward 8/8 counting strands." },
+      { id: "tr2_rider", name: "The Lone Rider", tier: "Bronze", how: "Start Billy's Thrillbillies + Twist Wrist, Smash, Grab in Ch. 2; completes in Ch. 3+ (Hometown Heroes)." },
+      { id: "tr2_hunt", name: "Bret's Target Decks (100% Milestone)", tier: "100% Requirement", how: "Unlock Veteran Hunted as Jason after Breakfast Run, then clear all 15 Target Decks (Wortham W-22 + Killtelligence camo)." },
+      { id: "tr2_pest2", name: "Pest Control", tier: "Bronze", how: "Clear 1 hideout from every gang — hit Kolt & Associates (Brooks/Kingpin) and Final Chapter (Hog Stars/Irons) in Ch. 2!" },
+      { id: "tr2_long", name: "A Long Road (100% Completion)", tier: "Gold", how: "Every Kelly County / Ambrosia operation, Moses theft, WAiNK scan, and animal study in Ch. 2 adds directly to your 100% tracker." }
+    ];
+
+    const COMPLETION_100 = [
+      { cat: "Story & Tasks", id: "r01", req: "Story Completion (91/91 Main Missions)", ch2: "Clear all Chapter 2 Paradise Lost missions (What's in the Bag? -> Checking Out)" },
+      { cat: "Story & Tasks", id: "r02", req: "100 Optional Tasks Completed", ch2: "Each of Moses' 6 stolen cars, Lucia's 5 motel tasks, Billy, Kyle, Alvan & Port Gellhorn jobs counts!" },
+      { cat: "Story & Tasks", id: "r03", req: "39 of 39 Gang Operations Cleared", ch2: "Clear Kolt & Associates (Brooks, Bowling, La Cascara, June Warehouse) + Ambrosia Final Chapter hideouts!" },
+      { cat: "Story & Tasks", id: "r04", req: "22 of 22 Bank Jobs Fully Completed", ch2: "Unlocks Chapter 3 (Credit Check)" },
+      { cat: "Story & Tasks", id: "r05", req: "7 of 7 Payday Loan Jobs Fully Completed", ch2: "Unlocks Chapter 3 (Credit Check)" },
+      { cat: "Story & Tasks", id: "r06", req: "34 of 35 Smash 'N' Grabs Fully Completed", ch2: "Pawn Shops unlock after Coffee Break! Hit Avery Pawn & regional pawn spots cleanly" },
+      { cat: "Story & Tasks", id: "r07", req: "50 of 91 Stick Ups Fully Completed", ch2: "Knock out Port Gellhorn convenience/liquor stores during Breakfast Run & free roam" },
+      { cat: "Story & Tasks", id: "r08", req: "$100,000 Narcotics Fenced", ch2: "Loot drugs at June Warehouse & La Cascara — fence to Dunk for fast $15k, or save surplus for Tyrone (Ch. 3)" },
+      { cat: "Story & Tasks", id: "r09", req: "$100,000 Jewelry Fenced", ch2: "Stash jewelry looted at Avery Pawn & watches unless short on $15k — Yasmani (Ch. 3) pays much more!" },
+      { cat: "Story & Tasks", id: "r10", req: "$250,000 Marked Bills Fenced", ch2: "Keep Afternoon Delight marked bills for Yasmani (Ch. 3) rather than Dunk's Very Low rate" },
+      { cat: "Story & Tasks", id: "r11", req: "8 of 8 Vaults Hit", ch2: "Unlocks late Chapter 4" },
+      { cat: "Story & Tasks", id: "r12", req: "$200,000 Vehicles Fenced", ch2: "COMPLETE EARLY IN CH. 2! Deliver Moses' 6 cars + no-tracker Standouts you don't want to keep (e.g., Bourbon Windsor ~$24k)" },
+      { cat: "Exploration & Activities", id: "r13", req: "5 of 7 Kenton Sets Completed", ch2: "Dives resume gradually late Ch. 2 / Ch. 3 -> Maritime Dispute" },
+      { cat: "Exploration & Activities", id: "r14", req: "15 of 18 Collectible Card Sets Found", ch2: "Grab Victor Maravilla, Vicki, Bryson Powers (Starlet Motel) + Cottonmouth Lake Laki Maivia (44017)!" },
+      { cat: "Exploration & Activities", id: "r15", req: "100 WAiNK Locations Scanned", ch2: "Scan Port Gellhorn landmarks, sculptures, PeeWee billboards & remaining #NOFLUSHERS tags" },
+      { cat: "Exploration & Activities", id: "r16", req: "33 of 33 Underwater Discoveries Found", ch2: "Check Kelly County coastlines & lakes whenever near Port Gellhorn docks" },
+      { cat: "Exploration & Activities", id: "r17", req: "30 of 34 Magazines, Books & Comics Found", ch2: "Read Help Me Help You Help Me & Children of Wizard Wang at Starlet Motel + regional Book Swaps" },
+      { cat: "Exploration & Activities", id: "r18", req: "15 of 18 Meditation Spots Completed", ch2: "Check Kelly County / Lummox County purple lotus spots between missions" },
+      { cat: "Exploration & Activities", id: "r19", req: "100 of 125 Cocaine Flamingos Destroyed", ch2: "Shoot Kelly County & Leonard County pink flamingos around Port Gellhorn" },
+      { cat: "Exploration & Activities", id: "r20", req: "2 of 2 Unique Playlists Completed", ch2: "Scan regional music posters around Port Gellhorn & Vice City borders" },
+      { cat: "Exploration & Activities", id: "r21", req: "70 of 79 Discovered Styles", ch2: "Loot Crowex Octane 'Orca' watch (Kingpin Bowling) + Pearl House / Thrifting / Tattoo magazines" },
+      { cat: "Exploration & Activities", id: "r22", req: "30 of 40 Unique Races Won", ch2: "Try Buckskin Swamp off-road circuits & Thrillbilly Mud Club races" },
+      { cat: "Exploration & Activities", id: "r23", req: "10 of 13 Race Challenge Gold Medals", ch2: "Revisit Mud Club / dirt circuits once you have a fast dirt bike or Crawler" },
+      { cat: "Exploration & Activities", id: "r24", req: "42 of 42 Shooting Range Gold Medals", ch2: "Griffin Shooting Range / Rodgers Ranch access in mainland Leonida" },
+      { cat: "Exploration & Activities", id: "r25", req: "4 of 4 Video Games Played", ch2: "Check Port Gellhorn bars/arcades (e.g., Bang for your Buck)" },
+      { cat: "Exploration & Activities", id: "r26", req: "5 of 7 Pool Opponents Defeated", ch2: "Challenge Port Gellhorn bar players (note: Delights Cabaret pool opponent returns in Ch. 3 after transition!)" },
+      { cat: "Exploration & Activities", id: "r27", req: "2 of 3 Mini Golf Locations Played", ch2: "Play mainland courses when passing Ambrosia / Vice City routes" },
+      { cat: "Exploration & Activities", id: "r28", req: "90 of 100 Basketball Hoops", ch2: "Sink Port Gellhorn neighborhood hoops whenever spotted" },
+      { cat: "Exploration & Activities", id: "r29", req: "42 of 42 Drone Time Trials Completed", ch2: "Hit Top Fun Drone Race locations across Kelly & Lummox Counties" },
+      { cat: "Exploration & Activities", id: "r30", req: "300 of 397 Stunts Completed", ch2: "Land jumps & bridge flights during highway chases and dirt-bike runs" },
+      { cat: "Exploration & Activities", id: "r31", req: "70 of 80 Challenges Completed", ch2: "Advance Combat, Hunting, Driving, and Exploration challenges across Ch. 2" },
+      { cat: "Exploration & Activities", id: "r32", req: "15 of 15 Bret's Target Decks", ch2: "UNLOCKS HERE IN CH. 2! Start Veteran Hunted as Jason right after Breakfast Run" },
+      { cat: "Discovery", id: "r33", req: "200 of 277 Base Model Vehicles Scanned", ch2: "Scan every Moses target, Nagasaki quad, muddy dirt bike & Kelly County rig via D-Pad Up + R1/RB!" },
+      { cat: "Discovery", id: "r34", req: "50 of 66 Standard Issue Weapons Found", ch2: "Inspect Gellhorn Outfitters & Expanded gun shelves as cash allows" },
+      { cat: "Discovery", id: "r35", req: "100 of 255 Animals Studied", ch2: "Study deer, turkeys, coyotes, panthers & swamp fauna via Binoculars while doing Bret's Target Decks!" }
+    ];
+
+    // ==================== STATE ====================
+
+    function defaultState() {
+      return {
+        activeTab: "overview",
+        theme: "vice",
+        spoilerSafe: true,
+        searchQuery: "",
+        missionFilter: "all",
+        expandedMissions: { m01: true, m05: true, m07: true },
+        checked: {},
+        confirmReset: false,
+        drawerOpen: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          activeTab: TABS.some(t => t.id === p.activeTab) ? p.activeTab : base.activeTab,
+          theme: THEME_META[p.theme] ? p.theme : base.theme,
+          spoilerSafe: typeof p.spoilerSafe === "boolean" ? p.spoilerSafe : base.spoilerSafe,
+          searchQuery: typeof p.searchQuery === "string" ? p.searchQuery : "",
+          missionFilter: typeof p.missionFilter === "string" ? p.missionFilter : "all",
+          expandedMissions: p.expandedMissions && typeof p.expandedMissions === "object" ? p.expandedMissions : base.expandedMissions,
+          checked: p.checked && typeof p.checked === "object" ? p.checked : {},
+          confirmReset: false,
+          drawerOpen: false
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeTab: state.activeTab,
+          theme: state.theme,
+          spoilerSafe: state.spoilerSafe,
+          searchQuery: state.searchQuery,
+          missionFilter: state.missionFilter,
+          expandedMissions: state.expandedMissions,
+          checked: state.checked
+        }));
+      } catch (e) {}
+    }
+
+    function allTrackableIds() {
+      const ids = [];
+      MISSIONS.forEach(m => ids.push(m.id));
+      CUTOFFS.forEach(g => g.items.forEach(i => ids.push(i.id)));
+      SIDE_QUESTS.forEach(sq => sq.parts.forEach(p => ids.push(p.id)));
+      WEAPONS.forEach(w => ids.push(w.id));
+      HIDEOUTS.forEach(h => ids.push(h.id));
+      COLLECTIBLES_CH2.forEach(c => ids.push(c.id));
+      RELATIONSHIP_ACTIONS.filter(r => r.type === "gain").forEach(r => ids.push(r.id));
+      TROPHIES_CH2.forEach(t => ids.push(t.id));
+      COMPLETION_100.forEach(r => ids.push(r.id));
+      return ids;
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatObj(str) {
+      return esc(str).replace(/\[\[spoiler:(.*?)\]\]/g, "<span class='spoiler-mask' title='Tap to reveal spoiler'>$1</span>");
+    }
+
+    function badgeStyle(type) {
+      switch (type) {
+        case "Point of No Return":
+        case "Hard Missable":
+        case "Cutoff":
+        case "Cutoff Passed":
+          return "background-color: color-mix(in srgb, var(--error) 16%, transparent); color: var(--error); border-color: color-mix(in srgb, var(--error) 36%, transparent);";
+        case "Cutoff Window":
+        case "Missable Weapon":
+        case "Missable Loot":
+        case "Missable Unlock":
+          return "background-color: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 36%, transparent);";
+        case "Relationship +":
+          return "background-color: color-mix(in srgb, var(--rose) 16%, transparent); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 36%, transparent);";
+        case "Trophy":
+        case "Chapter Finale":
+        case "Free Registration":
+        case "Garage Unlock":
+          return "background-color: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); border-color: color-mix(in srgb, var(--success) 36%, transparent);";
+        case "Choice":
+        case "Safe Code":
+        case "Fence Unlock":
+        case "App Unlock":
+        case "System Unlock":
+        case "Free Weapon":
+          return "background-color: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 34%, transparent);";
+        default:
+          return "background-color: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); border-color: var(--border-soft);";
+      }
+    }
+
+    function getActiveCutoffGate() {
+      for (const g of CUTOFFS) {
+        const remaining = g.items.filter(i => !state.checked[i.id]);
+        if (!state.checked[g.triggerMissionId] && remaining.length > 0) {
+          return { gate: g, remaining };
+        }
+      }
+      for (const g of CUTOFFS) {
+        const remaining = g.items.filter(i => !state.checked[i.id]);
+        if (remaining.length > 0) return { gate: g, remaining };
+      }
+      return null;
+    }
+
+    function showBanner(msg, tone) {
+      const el = document.getElementById("status-banner");
+      el.className = "callout";
+      if (tone === "error") {
+        el.style.cssText = "background-color: color-mix(in srgb, var(--error) 12%, transparent); border-color: color-mix(in srgb, var(--error) 40%, transparent); color: var(--error); display:flex; align-items:center; justify-content:space-between; gap:10px;";
+      } else {
+        el.style.cssText = "background-color: color-mix(in srgb, var(--success) 12%, transparent); border-color: color-mix(in srgb, var(--success) 40%, transparent); color: var(--success); display:flex; align-items:center; justify-content:space-between; gap:10px;";
+      }
+      el.innerHTML = "<span>" + esc(msg) + "</span><button type='button' id='dismiss-banner' class='btn btn-sm'>Dismiss</button>";
+      document.getElementById("dismiss-banner").addEventListener("click", function () {
+        el.className = "hidden";
+      });
+    }
+
+    // ==================== SHELL & COMPANION STRIP ====================
+
+    function updateShell() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const metaTheme = document.getElementById("meta-theme-color");
+      if (metaTheme) metaTheme.setAttribute("content", THEME_META[state.theme] || "#0b0e17");
+
+      document.body.classList.toggle("spoiler-safe", state.spoilerSafe);
+
+      // Progress calculations
+      const allIds = allTrackableIds();
+      const totalDone = allIds.filter(id => state.checked[id]).length;
+      const pct = allIds.length ? Math.round((totalDone / allIds.length) * 100) : 0;
+
+      const mDone = MISSIONS.filter(m => state.checked[m.id]).length;
+      const missIds = [];
+      CUTOFFS.forEach(g => g.items.forEach(i => missIds.push(i.id)));
+      const missDone = missIds.filter(id => state.checked[id]).length;
+
+      document.getElementById("mobile-progress-sub").textContent = totalDone + " / " + allIds.length + " (" + pct + "%) • M " + mDone + "/" + MISSIONS.length;
+      document.getElementById("mobile-progress-bar").style.width = pct + "%";
+      document.getElementById("rail-progress-text").textContent = totalDone + "/" + allIds.length + " (" + pct + "%)";
+      document.getElementById("rail-progress-bar").style.width = pct + "%";
+      document.getElementById("rail-missions-mini").textContent = "Missions: " + mDone + "/" + MISSIONS.length;
+      document.getElementById("rail-cutoffs-mini").textContent = "Cutoffs: " + missDone + "/" + missIds.length;
+
+      // Tab counters
+      const tabCounts = {
+        walkthrough: mDone + "/" + MISSIONS.length,
+        missables: missDone + "/" + missIds.length,
+        sidequests: SIDE_QUESTS.reduce((acc, s) => acc + s.parts.filter(p => state.checked[p.id]).length, 0) + "/" + SIDE_QUESTS.reduce((acc, s) => acc + s.parts.length, 0),
+        arsenal: (WEAPONS.filter(w => state.checked[w.id]).length + HIDEOUTS.filter(h => state.checked[h.id]).length + COLLECTIBLES_CH2.filter(c => state.checked[c.id]).length) + "/" + (WEAPONS.length + HIDEOUTS.length + COLLECTIBLES_CH2.length),
+        systems: RELATIONSHIP_ACTIONS.filter(r => r.type === "gain" && state.checked[r.id]).length + "/" + RELATIONSHIP_ACTIONS.filter(r => r.type === "gain").length,
+        completion100: COMPLETION_100.filter(r => state.checked[r.id]).length + "/" + COMPLETION_100.length
+      };
+
+      const renderNavButtons = () => TABS.map(t => {
+        const active = state.activeTab === t.id;
+        const cnt = tabCounts[t.id] ? `<span class="mono tabular-nums" style="opacity:0.8; font-size:12px;">${tabCounts[t.id]}</span>` : "";
+        return `<button type="button" data-tab="${t.id}" class="nav-pill ${active ? "active" : ""}"><span>${esc(t.label)}</span>${cnt}</button>`;
+      }).join("");
+
+      document.querySelector(".js-nav-strip").innerHTML = renderNavButtons();
+      document.querySelector(".js-nav-rail").innerHTML = renderNavButtons();
+
+      // Theme buttons
+      const themes = [
+        { id: "vice", label: "Vice" },
+        { id: "slate", label: "Dark" },
+        { id: "light", label: "Light" }
+      ];
+      document.querySelectorAll(".js-theme-seg").forEach(seg => {
+        seg.innerHTML = themes.map(th => `<button type="button" data-theme-set="${th.id}" class="${state.theme === th.id ? "active" : ""}">${th.label}</button>`).join("");
+      });
+
+      // Spoiler toggle buttons
+      document.querySelectorAll(".js-spoiler-btn").forEach(btn => {
+        btn.textContent = state.spoilerSafe ? "Spoiler-Safe: ON" : "Spoiler-Safe: OFF";
+        btn.style.cssText = state.spoilerSafe
+          ? "background-color: color-mix(in srgb, var(--primary) 16%, transparent); border-color: color-mix(in srgb, var(--primary) 42%, transparent); color: var(--primary);"
+          : "background-color: var(--surface-2); border-color: var(--border); color: var(--muted);";
+      });
+
+      // Reset buttons
+      document.querySelectorAll(".js-reset-btn").forEach(btn => {
+        btn.className = state.confirmReset ? "btn btn-danger-solid btn-sm js-reset-btn" : "btn btn-danger btn-sm js-reset-btn";
+        btn.textContent = state.confirmReset ? "Confirm Clear?" : "Reset";
+      });
+
+      // Companion strip: Next Up Mission & Active Cutoff Radar
+      const nextMission = MISSIONS.find(m => !state.checked[m.id]);
+      const cutoffInfo = getActiveCutoffGate();
+
+      const nextCard = nextMission ? `
+        <div class="companion-box" style="border-left: 4px solid var(--primary);">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.04em;">Next Story / Prep Beat</div>
+            <div style="font-size:16px; font-weight:800; margin-top:2px;">${esc(nextMission.num)}. ${esc(nextMission.title)}</div>
+            <div style="font-size:12px; color:var(--muted);">Map: <strong style="color:var(--text);">${esc(nextMission.mapName)}</strong> • Play as: ${esc(nextMission.character)}</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="jump-next-mission" data-jump-mission="${nextMission.id}" class="btn btn-primary btn-sm">Jump to Mission</button>
+            <button type="button" data-mark-next="${nextMission.id}" class="btn btn-sm">Mark Done</button>
+          </div>
+        </div>
+      ` : `
+        <div class="companion-box" style="border-left: 4px solid var(--success);">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.04em;">Chapter 2 Complete</div>
+            <div style="font-size:16px; font-weight:800; margin-top:2px;">All ${MISSIONS.length} Chapter 2 Beats Cleared</div>
+            <div style="font-size:12px; color:var(--muted);">Ready for Chapter 3 (Welcome to Vice City) with your money, guns &amp; cars intact.</div>
+          </div>
+        </div>
+      `;
+
+      const radarCard = cutoffInfo ? `
+        <div class="companion-box" style="border-left: 4px solid ${cutoffInfo.gate.severity === "critical" ? "var(--error)" : "var(--warning)"};">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:${cutoffInfo.gate.severity === "critical" ? "var(--error)" : "var(--warning)"}; text-transform:uppercase; letter-spacing:0.04em;">Active Cutoff Radar (${cutoffInfo.remaining.length} left)</div>
+            <div style="font-size:14px; font-weight:700; margin-top:2px;">${esc(cutoffInfo.gate.gate)}</div>
+            <div style="font-size:12px; color:var(--muted);">Deadline: ${esc(cutoffInfo.gate.deadline)}</div>
+          </div>
+          <div>
+            <button type="button" id="jump-cutoff-btn" data-jump-gate="${cutoffInfo.gate.id}" class="btn btn-sm">Inspect ${cutoffInfo.remaining.length} Remaining</button>
+          </div>
+        </div>
+      ` : `
+        <div class="companion-box" style="border-left: 4px solid var(--success);">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.04em;">Cutoff Radar Clear</div>
+            <div style="font-size:14px; font-weight:700; margin-top:2px;">All ${missIds.length} Missable Cutoff Items Checked</div>
+            <div style="font-size:12px; color:var(--muted);">Zero Chapter 2 missables left behind.</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("companion-strip").innerHTML = nextCard + radarCard;
+    }
+
+    // ==================== QUICK CODES DRAWER ====================
+
+    function renderDrawer() {
+      const drawer = document.getElementById("codes-drawer");
+      drawer.classList.toggle("hidden", !state.drawerOpen);
+      if (!state.drawerOpen) return;
+
+      document.getElementById("drawer-codes-list").innerHTML = CODES.map(c => `
+        <div class="code-tile">
+          <div style="min-width:0;">
+            <div class="code-digits mono">${esc(c.code)}</div>
+            <div style="font-size:13px; font-weight:700;">${esc(c.target)}</div>
+            <div style="font-size:12px; color:var(--muted);">${esc(c.source)}</div>
+          </div>
+          <button type="button" data-copy-code="${esc(c.code)}" class="btn btn-sm" style="flex-shrink:0;">Copy</button>
+        </div>
+      `).join("");
+
+      const cutoffInfo = getActiveCutoffGate();
+      const summaryEl = document.getElementById("drawer-cutoff-summary");
+      if (cutoffInfo) {
+        summaryEl.innerHTML = `
+          <div style="font-size:12px; font-weight:700; color:var(--warning); text-transform:uppercase; letter-spacing:0.05em;">Next Cutoff Checklist (${cutoffInfo.remaining.length} Left)</div>
+          <div class="subcard" style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+            <div style="font-weight:700;">${esc(cutoffInfo.gate.gate)}</div>
+            ${cutoffInfo.remaining.slice(0, 6).map(item => `
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; padding:4px 0;">
+                <input type="checkbox" data-check="${item.id}" ${state.checked[item.id] ? "checked" : ""} />
+                <span>${esc(item.label)}</span>
+              </label>
+            `).join("")}
+            ${cutoffInfo.remaining.length > 6 ? `<div style="color:var(--muted);">+ ${cutoffInfo.remaining.length - 6} more in Missables &amp; Cutoffs tab</div>` : ""}
+          </div>
+        `;
+      } else {
+        summaryEl.innerHTML = `<div class="subcard" style="font-size:12px; color:var(--success); font-weight:700;">All Chapter 2 missable cutoffs completed!</div>`;
+      }
+    }
+
+    // ==================== TAB RENDERERS ====================
+
+    function renderProgressionSvg() {
+      return `
+        <div class="svg-scroll">
+          <svg viewBox="0 0 960 230" style="width:100%; min-width:720px; height:auto; display:block;" role="img" aria-label="Chapter 2 Mission Flow and Cutoff Gates">
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+              </marker>
+            </defs>
+            <line x1="215" y1="68" x2="255" y2="68" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow2)" />
+            <line x1="465" y1="68" x2="505" y2="68" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow2)" />
+            <line x1="715" y1="68" x2="755" y2="68" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow2)" />
+
+            <rect x="10" y="20" width="205" height="96" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="22" y="42" font-size="12" font-weight="700" fill="var(--primary)">PHASE I (01–05)</text>
+            <text x="22" y="62" font-size="12" fill="var(--text)">Starlet Motel Arrival</text>
+            <text x="22" y="80" font-size="12" fill="var(--muted)">What's in the Bag?, Alpha,</text>
+            <text x="22" y="98" font-size="12" fill="var(--muted)">Girls' Trip (Defuse Kolts!)</text>
+
+            <rect x="260" y="20" width="205" height="96" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="272" y="42" font-size="12" font-weight="700" fill="var(--primary)">PHASE II (06–11)</text>
+            <text x="272" y="62" font-size="12" fill="var(--text)">Errands, Moses &amp; Quad</text>
+            <text x="272" y="80" font-size="12" fill="var(--muted)">Free Car Reg, Hair/Clothes,</text>
+            <text x="272" y="98" font-size="12" fill="var(--muted)">Call Dunk + Ambulance</text>
+
+            <rect x="150" y="140" width="210" height="72" rx="8" fill="color-mix(in srgb, var(--warning) 14%, transparent)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="162" y="160" font-size="12" font-weight="700" fill="var(--warning)">GATE 1: AFTER GIRLS' TRIP</text>
+            <text x="162" y="179" font-size="12" fill="var(--text)">Vicki Dance (3–6 PM same day)</text>
+            <text x="162" y="198" font-size="12" fill="var(--text)">Bring Top Standout to Moses!</text>
+            <line x1="238" y1="68" x2="238" y2="140" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <rect x="510" y="20" width="205" height="96" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="522" y="42" font-size="12" font-weight="700" fill="var(--primary)">PHASE III (12–15)</text>
+            <text x="522" y="62" font-size="12" fill="var(--text)">Fence, Garage &amp; Return</text>
+            <text x="522" y="80" font-size="12" fill="var(--muted)">Pay Linda ($900), Slam Dunk,</text>
+            <text x="522" y="98" font-size="12" fill="var(--muted)">Daily Driver, Breakfast Run</text>
+
+            <rect x="425" y="140" width="215" height="72" rx="8" fill="color-mix(in srgb, var(--warning) 14%, transparent)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="437" y="160" font-size="12" font-weight="700" fill="var(--warning)">GATE 2: KYLE SAVE &amp; MAP</text>
+            <text x="437" y="179" font-size="12" fill="var(--text)">Slot 8 before Kyle Farm Bug</text>
+            <text x="437" y="198" font-size="12" fill="var(--text)">Brooks Map (6823/6969/0300)</text>
+            <line x1="488" y1="68" x2="488" y2="140" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <rect x="760" y="20" width="190" height="96" rx="10" fill="color-mix(in srgb, var(--error) 10%, transparent)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="772" y="42" font-size="12" font-weight="700" fill="var(--error)">PHASE IV (16–19)</text>
+            <text x="772" y="62" font-size="12" fill="var(--text)">Crew Ops &amp; Vice City</text>
+            <text x="772" y="80" font-size="12" fill="var(--muted)">Coffee Break, $15k, 2008 Safe,</text>
+            <text x="772" y="98" font-size="12" fill="var(--muted)">Checking Out (Ch. 3!)</text>
+
+            <rect x="695" y="140" width="245" height="72" rx="8" fill="color-mix(in srgb, var(--error) 16%, transparent)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="707" y="160" font-size="12" font-weight="700" fill="var(--error)">GATE 3 &amp; 4: CHECKING OUT PONR</text>
+            <text x="707" y="179" font-size="12" fill="var(--text)">Slot 10 + 5 Errands + 5 Motel Items</text>
+            <text x="707" y="198" font-size="12" fill="var(--text)">Grab Moreland 850 on Room 6 Bed!</text>
+            <line x1="738" y1="68" x2="738" y2="140" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderOverview() {
+      const statsHtml = CHAPTER_STATS.map(s => `
+        <div class="subcard" style="display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:12px; font-weight:700; color:var(--muted);">${esc(s.label)}</div>
+          <div class="tabular-nums" style="font-size:24px; font-weight:800;">${esc(s.value)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(s.sub)}</div>
+        </div>
+      `).join("");
+
+      const iconsHtml = MAP_ICONS.map(m => `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:8px 0; border-bottom:1px solid var(--border-soft); font-size:13px;">
+          <strong>${esc(m.type)}</strong>
+          <span style="color:var(--muted);">${esc(m.meaning)}</span>
+        </div>
+      `).join("");
+
+      const savesHtml = SAVE_STRATEGY.map(s => `
+        <tr>
+          <td class="mono" style="font-weight:700; color:var(--accent); white-space:nowrap;">${esc(s.slot)}</td>
+          <td style="font-weight:700;">${esc(s.when)}</td>
+          <td style="color:var(--muted);">${esc(s.why)}</td>
+        </tr>
+      `).join("");
+
+      const keepHtml = PONR_LEDGER.keep.map(k => `
+        <li style="padding-bottom:8px; border-bottom:1px solid var(--border-soft);">
+          <div style="font-size:13px; font-weight:700; color:var(--success);">&#10003; ${esc(k.item)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(k.note)}</div>
+        </li>
+      `).join("");
+
+      const loseHtml = PONR_LEDGER.lose.map(l => `
+        <li style="padding-bottom:8px; border-bottom:1px solid var(--border-soft);">
+          <div style="font-size:13px; font-weight:700; color:var(--error);">&#10005; ${esc(l.item)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(l.note)}</div>
+        </li>
+      `).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter 2 (&ldquo;Paradise Lost&rdquo;) at a Glance</h2>
+          <div class="grid-4">${statsHtml}</div>
+          <div class="subcard" style="font-size:13px; color:var(--muted);">
+            <strong style="color:var(--text);">Mission Count Note:</strong> ${esc(MISSION_COUNT_NOTE)}
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter 2 Progression &amp; Cutoff Gates</h2>
+            <span style="font-size:12px; color:var(--muted);">Swipe diagram horizontally if needed</span>
+          </div>
+          ${renderProgressionSvg()}
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Early Chapter 2 Rules &amp; Map Legend</h2>
+            <div class="callout" style="background-color: color-mix(in srgb, var(--accent) 11%, transparent); border-color: color-mix(in srgb, var(--accent) 32%, transparent);">
+              <strong style="color:var(--accent);">Keep Pocket Cash Low Until Ready:</strong> Vendors take pocket cash up to $999; dying or getting busted loses pocket cash (not BuckMe!). Deposit robbery money at ATMs regularly.
+            </div>
+            <div>${iconsHtml}</div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Manual Save Slot Strategy (Slots 6&ndash;10)</h2>
+            <p style="margin:0; font-size:13px; color:var(--muted);">Keep your Chapter 1 Slot 5 intact and use Slots 6&ndash;10 to safeguard Chapter 2 choices, free registration, and Kyle's farm quest:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Slot</th><th>When to Save</th><th>Purpose</th></tr></thead>
+                <tbody>${savesHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Point of No Return Ledger (&ldquo;Checking Out&rdquo;)</h2>
+            <span class="badge" style="${badgeStyle("Point of No Return")}">Triggered at Room 6 Bathroom Door</span>
+          </div>
+          <div class="grid-2">
+            <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--success);">What You KEEP into Chapter 3</h3>
+              <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${keepHtml}</ul>
+            </div>
+            <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--error);">What You LOSE (Permanently or Temporarily)</h3>
+              <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${loseHtml}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function inlineCalloutAfter(missionId) {
+      if (missionId === "m05") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--warning) 12%, transparent); border-color: color-mix(in srgb, var(--warning) 42%, transparent);"><strong style="color:var(--warning); display:block; margin-bottom:4px;">GATE 1 WINDOW RIGHT NOW (BEFORE SLEEPING OR STARTING MOSES!):</strong>1) Head to <strong>Delights Cabaret between 3:00 PM &amp; 6:00 PM TODAY</strong> (without sleeping!) to see Vicki's missable dance. 2) Make Manual Save <strong>Slot 7</strong>. 3) Scan &amp; steal a high-value NO-TRACKER Standout car (<strong>Pegassi Charred Toros</strong> $8,950 or <strong>Devil's Rope Gauntlet</strong> $8,500) BEFORE driving into <em>Moses</em> so your 1st registration is <strong>FREE</strong>!</div>`;
+      }
+      if (missionId === "m14") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--accent) 10%, transparent); border-color: color-mix(in srgb, var(--accent) 36%, transparent);"><strong style="color:var(--accent); display:block; margin-bottom:4px;">GARAGE &amp; MOSES' SULTAN UNLOCKED!</strong>You now own a free <strong>Port Gellhorn Station Garage</strong> (park extra no-tracker Standouts safely here!) plus the <strong>Vice City Real Estate App</strong> and Moses' 6 texted vehicle thefts leading to <strong>Moses' Sultan</strong>.</div>`;
+      }
+      if (missionId === "m16") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--accent) 10%, transparent); border-color: color-mix(in srgb, var(--accent) 36%, transparent);"><strong style="color:var(--accent); display:block; margin-bottom:4px;">PARTNER SWITCH &amp; BRET HUNTING UNLOCKED!</strong>Switch freely between Jason &amp; Lucia anytime (<strong>Hold D-Pad Right &rarr; R1/RB</strong>). Switch to <strong>Jason</strong> to trigger army buddy <strong>Bret Vogel's</strong> text for <em>Veteran Hunted</em> &rarr; 15 Target Decks! Hit <strong>Brooks Boatworks</strong> first for the wall map unlocking <strong>6823</strong>, <strong>6969</strong> &amp; <strong>0300</strong>.</div>`;
+      }
+      if (missionId === "m18") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--error) 15%, transparent); border-color: color-mix(in srgb, var(--error) 48%, transparent);"><strong style="color:var(--error); display:block; margin-bottom:4px;">FINAL CHAPTER 2 GATE — POINT OF NO RETURN AT CHECKING OUT!</strong>Before interacting with the Room 6 bathroom door: (1) Save untouched <strong>Slot 10</strong>, (2) Hold <strong>$15,000+ in BuckMe</strong>, (3) Grab all <strong>5 Starlet Motel cards &amp; books</strong> (especially Victor Maravilla on the fridge!), (4) Pay Linda <strong>$900+</strong> for <strong>Lucia's Necklace</strong>, (5) Complete <em>Pick Up a Gun</em>, <em>New Look</em>, <em>How Do I Look?</em> &amp; <em>Wyman's Dominator</em>. Inside <em>Checking Out</em>, grab the <strong>Moreland 850 Shotgun off the Room 6 bed</strong>!</div>`;
+      }
+      return "";
+    }
+
+    function matchesMissionFilter(m) {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        const hay = [m.title, m.mapName, m.character, m.synopsis, m.rewards, m.tips, m.objectives.join(" ")].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      switch (state.missionFilter) {
+        case "missable": return m.badges.some(b => /Missable|Cutoff|Point of No Return/i.test(b));
+        case "choice": return m.badges.includes("Choice");
+        case "relationship": return m.badges.includes("Relationship +");
+        case "loot": return m.badges.some(b => /Weapon|Trophy|Safe Code|Fence|App|Garage|Registration|System/i.test(b));
+        case "incomplete": return !state.checked[m.id];
+        default: return true;
+      }
+    }
+
+    function renderWalkthrough() {
+      const filters = [
+        { id: "all", label: "All (" + MISSIONS.length + ")" },
+        { id: "incomplete", label: "Incomplete Only" },
+        { id: "missable", label: "Cutoffs & Missables" },
+        { id: "choice", label: "Has Choice" },
+        { id: "relationship", label: "Relationship +" },
+        { id: "loot", label: "Loot / Codes / Unlocks" }
+      ];
+
+      const filtered = MISSIONS.filter(matchesMissionFilter);
+      const phases = [];
+      filtered.forEach(m => {
+        let p = phases.find(x => x.name === m.phase);
+        if (!p) { p = { name: m.phase, items: [] }; phases.push(p); }
+        p.items.push(m);
+      });
+
+      const bodyHtml = phases.length ? phases.map(p => `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px; padding-top:6px;">
+            <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--primary);">${esc(p.name)}</h3>
+            <div style="flex:1; height:1px; background-color:var(--border);"></div>
+          </div>
+          ${p.items.map(m => {
+            const done = !!state.checked[m.id];
+            const open = !!state.expandedMissions[m.id];
+            const badges = m.badges.map(b => `<span class="badge" style="${badgeStyle(b)}">${esc(b)}</span>`).join("");
+            const objs = m.objectives.map((o, idx) => `
+              <li style="display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.5;">
+                <span class="mono" style="font-weight:700; font-size:12px; padding:2px 7px; border-radius:6px; background-color:var(--bg); border:1px solid var(--border-soft); color:var(--muted); flex-shrink:0; margin-top:2px;">${idx + 1}</span>
+                <span>${formatObj(o)}</span>
+              </li>
+            `).join("");
+            return `
+              <article id="mission-${m.id}" class="card" style="display:flex; flex-direction:column; gap:10px; ${done ? "opacity:0.78;" : ""}">
+                <div style="display:flex; align-items:flex-start; gap:12px;">
+                  <input type="checkbox" data-check="${m.id}" ${done ? "checked" : ""} aria-label="Mark ${esc(m.title)} complete" />
+                  <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:6px;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0;">
+                        <span class="mono" style="font-size:12px; font-weight:800; padding:2px 8px; border-radius:6px; background-color:var(--surface-2); border:1px solid var(--border-soft);">${esc(m.num)}</span>
+                        <h4 style="margin:0; font-size:16px; font-weight:800;" class="${done ? "done-text" : ""}">${esc(m.title)}</h4>
+                        <span style="font-size:12px; color:var(--muted);">Map: <strong style="color:var(--text);">${esc(m.mapName)}</strong></span>
+                      </div>
+                      <button type="button" data-toggle-mission="${m.id}" class="btn btn-sm no-print">${open ? "Collapse" : "Step-by-Step"}</button>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                      <span class="badge" style="background-color: color-mix(in srgb, var(--primary) 15%, transparent); color:var(--primary); border-color: color-mix(in srgb, var(--primary) 32%, transparent);">Play as: ${esc(m.character)}</span>
+                      ${badges}
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--muted);">${esc(m.synopsis)}</p>
+                  </div>
+                </div>
+
+                <div class="collapsible-body ${open ? "" : "hidden"}" style="border-top:1px solid var(--border-soft); padding-top:12px; display:flex; flex-direction:column; gap:12px;">
+                  <ol style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${objs}</ol>
+                  <div class="grid-2">
+                    <div class="subcard" style="font-size:13px;">
+                      <strong style="color:var(--success); display:block; margin-bottom:2px;">Rewards &amp; Unlocks</strong>
+                      <span>${esc(m.rewards)}</span>
+                    </div>
+                    <div class="subcard" style="font-size:13px;">
+                      <strong style="color:var(--accent); display:block; margin-bottom:2px;">Pro Tip</strong>
+                      <span style="color:var(--muted);">${esc(m.tips)}</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              ${inlineCalloutAfter(m.id)}
+            `;
+          }).join("")}
+        </div>
+      `).join("") : `<div class="card" style="text-align:center; color:var(--muted);">No missions match your current search/filter.</div>`;
+
+      return `
+        <div class="card no-print" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div style="flex:1; min-width:220px;">
+              <input id="mission-search" class="search-input" type="search" value="${esc(state.searchQuery)}" placeholder="Search missions, codes (2008, 6823), Moses cars, characters..." />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="expand-all-btn" type="button" class="btn btn-sm">Expand All</button>
+              <button id="collapse-all-btn" type="button" class="btn btn-sm">Collapse All</button>
+            </div>
+          </div>
+          <div class="tab-strip">
+            ${filters.map(f => `<button type="button" data-filter="${f.id}" class="filter-pill ${state.missionFilter === f.id ? "active" : ""}">${esc(f.label)}</button>`).join("")}
+          </div>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function renderMissables() {
+      return `
+        <div class="card" style="font-size:13px; color:var(--muted);">
+          <strong style="color:var(--text);">Chronological Expiration Audit:</strong> Chapter 2 does NOT wipe your cash, BuckMe, or guns, and Port Gellhorn reopens in Chapter 3 — <strong>however</strong>, Starlet Motel closes forever at <em>Checking Out</em> (Move to Vice City), taking 5 Hard Missables and motel interior spawns with it, plus Kyle's airstrip quest has a known progression-stall bug if unplanned.
+        </div>
+        ${CUTOFFS.map(g => {
+          const doneCnt = g.items.filter(i => state.checked[i.id]).length;
+          const bColor = g.severity === "critical" ? "var(--error)" : (g.severity === "high" ? "var(--warning)" : "var(--accent)");
+          return `
+            <section id="gate-${g.id}" class="card" style="border-left: 4px solid ${bColor}; display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <h3 style="margin:0; font-size:16px; font-weight:800;">${esc(g.gate)}</h3>
+                  <div style="font-size:12px; color:var(--muted);">Deadline: <strong style="color:${bColor};">${esc(g.deadline)}</strong></div>
+                </div>
+                <span class="mono tabular-nums badge" style="background-color:var(--surface-2); border-color:var(--border-soft);">${doneCnt} / ${g.items.length}</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${g.items.map(i => {
+                  const done = !!state.checked[i.id];
+                  return `
+                    <label class="check-row">
+                      <input type="checkbox" data-check="${i.id}" ${done ? "checked" : ""} />
+                      <span class="${done ? "done-text" : ""}" style="font-size:14px;">${esc(i.label)}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderSideQuests() {
+      return SIDE_QUESTS.map(sq => {
+        const doneCnt = sq.parts.filter(p => state.checked[p.id]).length;
+        return `
+          <section class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px; border-bottom:1px solid var(--border-soft); padding-bottom:10px;">
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <h3 style="margin:0; font-size:16px; font-weight:800;">${esc(sq.title)}</h3>
+                  <span class="badge" style="${badgeStyle(sq.tag.includes("Save Slot") ? "Missable Loot" : "Trophy")}">${esc(sq.tag)}</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">${esc(sq.trophyNote)}</div>
+              </div>
+              <span class="mono tabular-nums badge" style="background-color:var(--surface-2); border-color:var(--border-soft);">${doneCnt} / ${sq.parts.length}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${sq.parts.map(p => {
+                const done = !!state.checked[p.id];
+                return `
+                  <label class="check-row">
+                    <input type="checkbox" data-check="${p.id}" ${done ? "checked" : ""} />
+                    <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+                      <div style="font-size:14px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(p.name)}</div>
+                      <div style="font-size:13px; color:var(--muted);">${esc(p.steps)}</div>
+                      <div style="font-size:12px; font-weight:700; color:var(--success);">Reward: ${esc(p.reward)}</div>
+                    </div>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderArsenal() {
+      const codesHtml = CODES.map(c => `
+        <tr>
+          <td class="mono" style="font-weight:800; font-size:15px; color:var(--accent); white-space:nowrap;">${esc(c.code)}</td>
+          <td style="font-weight:700;">${esc(c.target)}</td>
+          <td style="color:var(--muted);">${esc(c.source)}</td>
+        </tr>
+      `).join("");
+
+      const weaponsHtml = WEAPONS.map(w => {
+        const done = !!state.checked[w.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${w.id}" ${done ? "checked" : ""} />
+            <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <span style="font-size:14px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(w.name)}</span>
+                <span class="badge" style="${badgeStyle("Choice")}">${esc(w.type)}</span>
+                ${w.missable ? `<span class="badge" style="${badgeStyle("Missable Weapon")}">MISSABLE</span>` : ""}
+              </div>
+              <div style="font-size:12px;"><strong>Location:</strong> ${esc(w.location)}</div>
+              <div style="font-size:12px; color:var(--muted);">${esc(w.notes)}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const hideoutsHtml = HIDEOUTS.map(h => {
+        const done = !!state.checked[h.id];
+        return `
+          <div class="subcard" style="display:flex; flex-direction:column; gap:8px;">
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+              <input type="checkbox" data-check="${h.id}" ${done ? "checked" : ""} />
+              <div style="flex:1;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+                  <strong style="font-size:14px;" class="${done ? "done-text" : ""}">${esc(h.name)}</strong>
+                  <span class="mono" style="font-size:13px; font-weight:700; color:var(--success);">${esc(h.payout)}</span>
+                </div>
+                <div style="font-size:12px; font-weight:700; color:var(--warning);">${esc(h.security)}</div>
+              </div>
+            </label>
+            <ul style="margin:0; padding-left:34px; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:3px;">
+              ${h.keyValuables.map(v => `<li>${esc(v)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+
+      const carsHtml = MOSES_CARS.map(c => `
+        <tr>
+          <td style="font-weight:700;">${esc(c.car)}</td>
+          <td class="mono" style="font-weight:700; color:var(--success); white-space:nowrap;">${esc(c.fee)}</td>
+          <td style="color:var(--accent);">${esc(c.stats)}</td>
+          <td style="color:var(--muted);">${esc(c.where)}</td>
+        </tr>
+      `).join("");
+
+      const colHtml = COLLECTIBLES_CH2.map(c => {
+        const done = !!state.checked[c.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${c.id}" ${done ? "checked" : ""} />
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <span style="font-size:13px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(c.title)}</span>
+                <span class="badge" style="${badgeStyle(c.cat.includes("URGENT") ? "Missable Loot" : "Default")}">${esc(c.cat)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted);">${esc(c.where)}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter 2 Safe, Keypad &amp; Shed Codes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Door / Safe</th><th>Where Obtained</th></tr></thead>
+              <tbody>${codesHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Free &amp; Exclusive Chapter 2 Weapons</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Unique variants register permanently to Gun Lockers. Note: Jason and Lucia share owned guns, but ammo and attachments are tracked separately per protagonist.</p>
+          </div>
+          <div class="grid-2">${weaponsHtml}</div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Port Gellhorn &amp; Ambrosia Gang Operations</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Hit <strong>Brooks Boatworks</strong> FIRST so the upstairs wall map fills your phone Notes with 6823, 6969, and 0300. Collect EVERY Key Valuable to count toward 39/39 Gang Operations &amp; <em>Pest Control</em>!</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">${hideoutsHtml}</div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Best No-Tracker Cars to Register with Moses</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Scan via WAiNK (D-Pad Up + R1/RB): <strong>Tracker MUST say None</strong> in Chapter 2. <strong>WARNING:</strong> Never repaint the <em>Charred Toros</em> or <em>Black Moth Kamacho</em> at a mod shop or their custom finish is lost forever!</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Vehicle</th><th>Moses Fee</th><th>Performance &amp; Slots</th><th>Location &amp; Notes</th></tr></thead>
+              <tbody>${carsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Starlet Motel &amp; Regional Priority Collectibles</h2>
+            <p style="margin:4px 0 0; font-size:12px; color:var(--muted);">Grab all 5 Starlet Motel pickups before <em>Checking Out</em> (especially Victor Maravilla's card in the closed kitchen!).</p>
+          </div>
+          <div class="grid-2">${colHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderSystems() {
+      const levelsHtml = RELATIONSHIP_LEVELS.map(l => `
+        <div class="subcard">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>${esc(l.name)}</span>
+            <span class="mono" style="color:var(--rose);">${esc(l.tier)}</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(l.effect)}</div>
+        </div>
+      `).join("");
+
+      const relGainHtml = RELATIONSHIP_ACTIONS.filter(r => r.type === "gain").map(r => {
+        const done = !!state.checked[r.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${r.id}" ${done ? "checked" : ""} />
+            <div style="font-size:13px;">
+              <strong style="color:var(--rose);">[${esc(r.when)}]</strong>
+              <span class="${done ? "done-text" : ""}"> ${esc(r.action)}</span>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const relLossHtml = RELATIONSHIP_ACTIONS.filter(r => r.type === "loss").map(r => `
+        <li class="callout" style="background-color: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 35%, transparent);">
+          <strong style="color:var(--error);">[${esc(r.when)}]</strong> ${esc(r.action)}
+        </li>
+      `).join("");
+
+      const profHtml = CRIMINAL_PROFILES.map(p => `
+        <tr>
+          <td style="font-weight:800; white-space:nowrap; color:${p.level === "Irredeemable" || p.level === "Psycho" ? "var(--error)" : "var(--text)"};">${esc(p.level)}</td>
+          <td style="color:var(--muted);">${esc(p.focus)}</td>
+          <td style="color:var(--muted);">${esc(p.cops)}</td>
+          <td style="font-weight:700; color:${p.surrender === "NO" ? "var(--error)" : "var(--success)"};">${esc(p.surrender)}</td>
+          <td style="color:var(--muted);">${esc(p.reversible)}</td>
+        </tr>
+      `).join("");
+
+      const choicesHtml = CHOICES.map(c => `
+        <tr>
+          <td style="font-weight:700; white-space:nowrap;">${esc(c.mission)}</td>
+          <td style="color:var(--accent);">${esc(c.prompt)}</td>
+          <td style="color:var(--muted);">${esc(c.impact)}</td>
+        </tr>
+      `).join("");
+
+      const buckHtml = BUCKME_TIERS.map(b => `
+        <tr>
+          <td style="font-weight:700;">${esc(b.tier)}</td>
+          <td class="mono" style="color:var(--success); white-space:nowrap;">${esc(b.savings)}</td>
+          <td class="mono" style="white-space:nowrap;">${esc(b.checkingCap)}</td>
+          <td style="color:var(--muted);">${esc(b.perk)}</td>
+        </tr>
+      `).join("");
+
+      const fenceHtml = FENCES.map(f => `
+        <tr>
+          <td style="font-weight:800; white-space:nowrap;">${esc(f.name)}</td>
+          <td style="color:var(--muted);">${esc(f.area)}</td>
+          <td style="color:var(--warning);">${esc(f.window)}</td>
+          <td>${esc(f.narc)}</td>
+          <td style="color:var(--muted);">${esc(f.jew)} / ${esc(f.bills)}</td>
+          <td style="color:var(--muted);">${esc(f.pay)}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <h2 style="margin:0; font-size:18px; font-weight:800;">Dual-Protagonist Rules &amp; Partner Commands</h2>
+          <div class="grid-2">
+            <div class="subcard" style="font-size:13px;">
+              <strong style="color:var(--accent); display:block; margin-bottom:4px;">Shared vs. Separate Systems</strong>
+              <ul style="margin:0; padding-left:18px; color:var(--muted); display:flex; flex-direction:column; gap:4px;">
+                <li><strong>Shared:</strong> BuckMe balance, owned weapons, registered vehicles (via Scooter Bros), Story &amp; 100% progress.</li>
+                <li><strong>Separate:</strong> Pocket cash (deposit at ATM before swapping!), weapon ammo/mods, and Criminal Profiles.</li>
+              </ul>
+            </div>
+            <div class="subcard" style="font-size:13px;">
+              <strong style="color:var(--primary); display:block; margin-bottom:4px;">Partner Command Wheel (Post-Coffee Break)</strong>
+              <ul style="margin:0; padding-left:18px; color:var(--muted); display:flex; flex-direction:column; gap:4px;">
+                <li><strong>Switch Character:</strong> Hold <span class="mono">D-Pad Right</span> &rarr; press <span class="mono">R1 / RB</span></li>
+                <li><strong>Call Partner for Hideouts / Bowling:</strong> Hold <span class="mono">D-Pad Right</span> &rarr; press <span class="mono">Triangle / Y</span> (Meet Up!)</li>
+                <li><strong>Dismiss Partner (Solo Quests like Veteran Hunted / Merle):</strong> Hold <span class="mono">D-Pad Right</span> &rarr; Send Away.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Jason &amp; Lucia Relationship Matrix</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Check heart bar under Pause &rarr; Jason &amp; Lucia. Hit <strong>Crazy in Love (3/4)</strong> for early romance scenes and push toward <strong>Hot Together (4/4)</strong> across Chapter 2!</p>
+          </div>
+          <div class="grid-4">${levelsHtml}</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:15px; font-weight:800;">Chapter 2 Heart Gains &amp; Daily Romance</h3>
+            <div class="grid-2">${relGainHtml}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--error);">Heart Losses to Avoid</h3>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${relLossHtml}</ul>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Criminal Profile 5-Tier System</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Hold <span class="mono">D-Pad Right</span> to peek at your portrait icon. Defuse Kolts in <em>Girls' Trip</em> and use non-lethal shots during hideouts to keep Jason &amp; Lucia <strong>Professional</strong>.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tier</th><th>Focus Earns From</th><th>Police</th><th>Surrender?</th><th>Way Out?</th></tr></thead>
+              <tbody>${profHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <h2 style="margin:0; font-size:18px; font-weight:800;">All Chapter 2 Choices &amp; Consequences</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mission</th><th>Choice</th><th>Consequence</th></tr></thead>
+              <tbody>${choicesHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">BuckMe Silver &amp; Scooter Bros Upgrades</h2>
+            <p style="margin:0; font-size:12px; color:var(--muted);">Keep at least <strong>$15,000</strong> liquid in BuckMe Checking before tying up <em>Family Savings</em> ($5k goal &rarr; +$2k later interest) or buying <em>Scooter Bros Premium</em> ($12,500)!</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Service / Tier</th><th>Goal / Cost</th><th>Limit / Cap</th><th>Perk</th></tr></thead>
+                <tbody>${buckHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Chapter 2 vs. Chapter 3 Fence Rates</h2>
+            <p style="margin:0; font-size:12px; color:var(--muted);"><strong>Economy Rule:</strong> Dunk's Trailer stays open all game, but pays Low/Very Low. Sell only what you need for the $15k move — save Jewelry &amp; Marked Bills for Vice City (Ch. 3)!</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Fence</th><th>Area</th><th>Window</th><th>Narcotics</th><th>Jewel / Bills</th><th>Payout</th></tr></thead>
+                <tbody>${fenceHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompletion100() {
+      const trophiesHtml = TROPHIES_CH2.map(t => {
+        const done = !!state.checked[t.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${t.id}" ${done ? "checked" : ""} />
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <span style="font-size:14px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(t.name)}</span>
+                <span class="badge" style="${badgeStyle("Trophy")}">${esc(t.tier)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted);">${esc(t.how)}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const cats = ["Story & Tasks", "Exploration & Activities", "Discovery"];
+      const reqsHtml = cats.map(cat => {
+        const rows = COMPLETION_100.filter(r => r.cat === cat);
+        const doneCnt = rows.filter(r => state.checked[r.id]).length;
+        return `
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-soft); padding-bottom:8px;">
+              <h3 style="margin:0; font-size:16px; font-weight:800;">${esc(cat)} (${rows.length})</h3>
+              <span class="mono tabular-nums" style="font-size:13px; font-weight:700; color:var(--accent);">${doneCnt} / ${rows.length}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:42px;">Done</th><th>100% Requirement</th><th>Chapter 2 Port Gellhorn / Kelly County Action</th></tr></thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const done = !!state.checked[r.id];
+                    return `
+                      <tr>
+                        <td><input type="checkbox" data-check="${r.id}" ${done ? "checked" : ""} aria-label="${esc(r.req)}" /></td>
+                        <td style="font-weight:700;" class="${done ? "done-text" : ""}">${esc(r.req)}</td>
+                        <td style="color:var(--muted);">${esc(r.ch2)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter 2 Trophies &amp; 100% Progression Milestones</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);"><em>Trust</em>, <em>Let's Go Bowling</em>, and <em>T**s Ass Drug Money</em> pop directly in Chapter 2. Keep Save Slot 8 before Kyle's questline to protect <em>Strangers &amp; Freaks</em>!</p>
+          </div>
+          <div class="grid-2">${trophiesHtml}</div>
+        </div>
+
+        <div class="card" style="font-size:13px; color:var(--muted);">
+          <strong style="color:var(--text);">A Long Road (Full 35-Requirement 100% Checklist):</strong> Chapter 2 unlocks <strong>$200,000 Vehicles Fenced</strong> (Moses), <strong>Pawn Shop Smash 'N' Grabs</strong>, and <strong>15/15 Bret's Target Decks</strong> — check off every early milestone you knock out across Port Gellhorn &amp; Ambrosia below!
+        </div>
+
+        ${reqsHtml}
+      `;
+    }
+
+    // ==================== MAIN RENDER & EVENTS ====================
+
+    function render() {
+      updateShell();
+      renderDrawer();
+      const container = document.getElementById("main-content");
+      switch (state.activeTab) {
+        case "overview": container.innerHTML = renderOverview(); break;
+        case "walkthrough": container.innerHTML = renderWalkthrough(); break;
+        case "missables": container.innerHTML = renderMissables(); break;
+        case "sidequests": container.innerHTML = renderSideQuests(); break;
+        case "arsenal": container.innerHTML = renderArsenal(); break;
+        case "systems": container.innerHTML = renderSystems(); break;
+        case "completion100": container.innerHTML = renderCompletion100(); break;
+        default: container.innerHTML = renderOverview();
+      }
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          state.activeTab = btn.getAttribute("data-tab");
+          state.confirmReset = false;
+          saveState();
+          render();
+          if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-theme-set]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          state.theme = btn.getAttribute("data-theme-set");
+          saveState();
+          updateShell();
+        });
+      });
+
+      const jumpMissionBtn = document.getElementById("jump-next-mission");
+      if (jumpMissionBtn) {
+        jumpMissionBtn.addEventListener("click", function () {
+          const mid = jumpMissionBtn.getAttribute("data-jump-mission");
+          state.activeTab = "walkthrough";
+          state.missionFilter = "all";
+          state.searchQuery = "";
+          state.expandedMissions[mid] = true;
+          saveState();
+          render();
+          const el = document.getElementById("mission-" + mid);
+          if (el && typeof el.scrollIntoView === "function") {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-mark-next]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const mid = btn.getAttribute("data-mark-next");
+          state.checked[mid] = true;
+          saveState();
+          render();
+        });
+      });
+
+      const jumpCutoffBtn = document.getElementById("jump-cutoff-btn");
+      if (jumpCutoffBtn) {
+        jumpCutoffBtn.addEventListener("click", function () {
+          const gid = jumpCutoffBtn.getAttribute("data-jump-gate");
+          state.activeTab = "missables";
+          saveState();
+          render();
+          const el = document.getElementById("gate-" + gid);
+          if (el && typeof el.scrollIntoView === "function") {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+
+      const searchInput = document.getElementById("mission-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", function (e) {
+          state.searchQuery = e.target.value;
+          saveState();
+          render();
+          const newInput = document.getElementById("mission-search");
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(newInput.value.length, newInput.value.length);
+          }
+        });
+      }
+
+      const expAll = document.getElementById("expand-all-btn");
+      if (expAll) {
+        expAll.addEventListener("click", function () {
+          MISSIONS.forEach(m => { state.expandedMissions[m.id] = true; });
+          saveState();
+          render();
+        });
+      }
+
+      const colAll = document.getElementById("collapse-all-btn");
+      if (colAll) {
+        colAll.addEventListener("click", function () {
+          state.expandedMissions = {};
+          saveState();
+          render();
+        });
+      }
+
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          state.missionFilter = btn.getAttribute("data-filter");
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-toggle-mission]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-toggle-mission");
+          state.expandedMissions[id] = !state.expandedMissions[id];
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-check]").forEach(cb => {
+        cb.addEventListener("change", function () {
+          const id = cb.getAttribute("data-check");
+          if (cb.checked) state.checked[id] = true;
+          else delete state.checked[id];
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll(".spoiler-mask").forEach(sp => {
+        sp.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          sp.classList.toggle("revealed");
+        });
+      });
+
+      document.querySelectorAll("[data-copy-code]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const code = btn.getAttribute("data-copy-code");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(function () {});
+          }
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+        });
+      });
+    }
+
+    // Static global event bindings
+    document.getElementById("mobile-settings-btn").addEventListener("click", function () {
+      document.getElementById("mobile-tools-drawer").classList.toggle("hidden");
+    });
+
+    function openDrawer() {
+      state.drawerOpen = true;
+      renderDrawer();
+      bindDynamicEvents();
+    }
+    function closeDrawer() {
+      state.drawerOpen = false;
+      renderDrawer();
+    }
+
+    document.getElementById("mobile-codes-btn").addEventListener("click", openDrawer);
+    document.getElementById("rail-codes-btn").addEventListener("click", openDrawer);
+    document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+    document.getElementById("codes-drawer").addEventListener("click", function (e) {
+      if (e.target === this) closeDrawer();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.drawerOpen) closeDrawer();
+    });
+
+    document.querySelectorAll(".js-spoiler-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        state.spoilerSafe = !state.spoilerSafe;
+        saveState();
+        updateShell();
+      });
+    });
+
+    document.querySelectorAll(".js-export-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), checked: state.checked }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "gta_vi_ch2_progress.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBanner("Exported Chapter 2 progress JSON.", "success");
+      });
+    });
+
+    document.querySelectorAll(".js-import-input").forEach(inp => {
+      inp.addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const data = JSON.parse(String(reader.result));
+            if (!data || typeof data.checked !== "object") throw new Error("Invalid format");
+            state.checked = data.checked;
+            saveState();
+            render();
+            showBanner("Imported progress backup successfully.", "success");
+          } catch (err) {
+            showBanner("Could not import JSON: invalid backup structure.", "error");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+    });
+
+    document.querySelectorAll(".js-print-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        window.print();
+      });
+    });
+
+    document.querySelectorAll(".js-reset-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        if (!state.confirmReset) {
+          state.confirmReset = true;
+          updateShell();
+          return;
+        }
+        state.checked = {};
+        state.confirmReset = false;
+        saveState();
+        render();
+        showBanner("All Chapter 2 checklist items reset.", "success");
+      });
+    });
+
+    // Offline PWA Service Worker registration
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>

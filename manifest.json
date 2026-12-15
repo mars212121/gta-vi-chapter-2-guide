@@ -1,0 +1,19 @@
+{
+  "name": "GTA VI — Chapter 2 100% Companion",
+  "short_name": "GTA VI Ch.2",
+  "description": "Tablet-optimized 100% walkthrough, missables radar, safe codes, Moses no-tracker cars & offline PWA for GTA VI Chapter 2: Paradise Lost.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e17",
+  "theme_color": "#0b0e17",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
